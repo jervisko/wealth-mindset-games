@@ -6,6 +6,7 @@ const LIFE=[.72,.92,1.12],LIFE_N=['Frugal','Comfortable','Lavish'];
 const RATES=[0,5,10,15,20,30];
 const BKEY='wm-life-badges',BEST='wm-life-best';
 const CHARS=[
+ {id:'hs',n:'The High School Grad',av:'alex',age:18,salary:31000,cash:300,inv:0,cc:0,debts:[],rent:6000,home18:1,blurb:'18, just finished high school, living at home and working a $31K job. Work, trade school or college?',first:'hsPath'},
  {id:'grad',n:'The Graduate',av:'you',age:22,salary:48000,cash:1500,inv:0,cc:0,debts:[{k:'Student loans',bal:32000,rate:.06,pay:4300}],blurb:'22, fresh degree, $48K job and $32K in student loans.'},
  {id:'trade',n:'The Tradesperson',av:'marcus',age:20,salary:46000,cash:500,inv:0,cc:0,debts:[],blurb:'20, skipped college, $46K job and zero debt. Starts early.'},
  {id:'late',n:'The Late Starter',av:'pat',age:32,salary:72000,cash:2000,inv:6000,cc:15000,debts:[],blurb:'32, good $72K job, but $15K of credit card debt at 22%.'},
@@ -52,7 +53,7 @@ function year(x){
     x.salary*=1+.02+R()*.025;
     if(!x.home)x.rent*=1.03;
     const th=takeHome(x),contrib=x.salary*x.rate/100,match=x.rate>=5?x.salary*.04:0;
-    let dp=0;for(const d of x.debts){d.bal*=1+d.rate;const p=Math.min(d.bal,d.pay);d.bal-=p;dp+=p}
+    let dp=0;for(const d of x.debts){d.bal*=1+d.rate;if(d.defer)continue;const p=Math.min(d.bal,d.pay);d.bal-=p;dp+=p}
     x.debts=x.debts.filter(d=>d.bal>1);
     x.cc*=1.22;const ccp=Math.min(x.cc,Math.max(1800,x.cc*.3));x.cc-=ccp;
     const net=th-contrib*.78-costs(x)-dp-ccp;
@@ -64,6 +65,8 @@ function year(x){
     x.lastTH=th;
   }
   if(x.home){x.home.value*=1.035;if(x.home.mort>0)x.home.mort=Math.max(0,x.home.mort*1.065-x.home.pay)}
+  if(x.f.train>0){x.f.train--;if(!x.f.train){x.salary=x.f.trainSal;x.debts.forEach(d=>d.defer=false);x.notes.push(`Training done! New salary: ${usd(x.salary)}`)}}
+  if(x.f.atHome&&x.age>=21&&!x.f.train){x.f.atHome=0;x.rent=x.salary*.24;x.notes.push('You moved out into your own place.')}
   if(x.f.friendBack){x.cash+=5000;x.f.friendBack=0;x.notes.push('Your friend actually paid you back $5,000!')}
   for(const k of ['hustle','child','parents'])if(x.f[k]>0)x.f[k]--;
   const life=[56,70,80][x.life];
@@ -163,6 +166,11 @@ const fiEvent={id:'fi',t:'You could retire right now',d:x=>`Your savings could c
   {l:`Retire now`,s:'Live off your investments',f:x=>{x.retCost=costs(x,true)-extras(x);x.retired=true;x.retAge=x.age;x.hb+=15;return`You retired at ${x.age}. Every day is Saturday.`}},
   {l:'Keep working',s:'Build an even bigger cushion',f:x=>{x.f.fiDeclined=1;return'You keep going. Your future self will be even richer.'}}]};
 
+const FIRST={hsPath:{id:'hsPath',t:'You just finished high school. What now?',d:()=>'This one decision shapes the next 40+ years. There is no single right answer.',c:[
+  {l:'Keep working full-time',s:'$31K now, raises over time, no debt',f:x=>{x.tags.safe+=1;return'You start earning right away. Every year you invest now counts double later.'}},
+  {l:'Trade school',s:'$15K loan, 2 years as an apprentice, then about $52K',f:x=>{x.debts.push({k:'Trade school loan',bal:15000,rate:.05,pay:2400,defer:true});x.salary=24000;x.f.train=2;x.f.trainSal=52000;x.tags.save+=1;return'Two years of apprentice pay, then a skilled trade. Loan payments start when you finish.'}},
+  {l:'Four-year college',s:'$45K in loans, part-time pay, then about $60K',f:x=>{x.debts.push({k:'Student loans',bal:45000,rate:.06,pay:6800,defer:true});x.salary=14000;x.f.train=4;x.f.trainSal=60000;x.tags.risk+=1;return'Four years of classes and a part-time job. Loan payments start after you graduate.'}}]}};
+
 /* ---------- render ---------- */
 const root=$('lifeRoot');
 function avKey(){const ch=CHARS.find(c=>c.id===s.ch);if(s.age<50)return ch.av;const k='_old_'+ch.av;if(!P[k])P[k]=Object.assign({},P[ch.av],{hair:s.age>=58?'#d4d4d4':'#9a9a9a'});return k}
@@ -182,10 +190,11 @@ function badgeGrid(b,fresh=new Set()){
 }
 function begin(id){
   const c=CHARS.find(x=>x.id===id);
-  s={ch:id,name:c.n,age:c.age,start:c.age,salary:c.salary,cash:c.cash,inv:c.inv,cc:c.cc,debts:c.debts.map(d=>Object.assign({},d)),rent:c.salary*.22,home:null,life:1,rate:id==='trade'?5:0,happy:62,hb:0,
+  s={ch:id,name:c.n,age:c.age,start:c.age,salary:c.salary,cash:c.cash,inv:c.inv,cc:c.cc,debts:c.debts.map(d=>Object.assign({},d)),rent:c.rent||c.salary*.22,home:null,life:1,rate:id==='trade'?5:0,happy:62,hb:0,
     tags:{save:0,spend:0,risk:0,safe:0,gen:0},f:{},used:{},earn:new Set(),hist:[],notes:[],lastRet:[],minNW:0,maxDebt:0,totalIn:0,retired:false,retAge:null,lastTH:c.salary*.78,turn:0,crashes:0};
   s.minNW=nw(s);s.maxDebt=debtTot(s);if(debtTot(s)>0)s.f.hadDebt=1;s.hist.push({a:s.age,v:nw(s)});
-  play();nextEvent();
+  if(c.home18)s.f.atHome=1;
+  play();nextEvent(c.first&&FIRST[c.first]);
 }
 function play(){
   root.innerHTML=`<div class="lgame">
@@ -240,11 +249,11 @@ function chart(){
    <circle cx="${X(last.a)}" cy="${Y(last.v)}" r="6" fill="#fff" stroke="${last.v>=0?'#2bb673':'#d62828'}" stroke-width="3"/>
    <text x="${pl}" y="${H0-4}" font-size="11" fill="#9a6a3a">Age ${xs}</text><text x="${W0-pr}" y="${H0-4}" font-size="11" fill="#9a6a3a" text-anchor="end">65</text>`;
 }
-function nextEvent(){
+function nextEvent(forced){
   if(s.age>=65){finish();return}
-  let e;
+  let e=forced&&forced.c?forced:null;
   const fi=!s.retired&&!s.f.fiDeclined&&s.age<62&&(s.inv+s.cash)*.04>=costs(s,true)&&debtTot(s)<1;
-  if(fi)e=fiEvent;else if(s.retired)e={id:'quiet',t:'Retired life',d:()=>'Travel, family, hobbies. Your investments are paying the bills.',c:[{l:'Enjoy the next few years',s:'',f:x=>{x.hb+=4;return'Life is good.'}}]};
+  if(e);else if(fi)e=fiEvent;else if(s.retired)e={id:'quiet',t:'Retired life',d:()=>'Travel, family, hobbies. Your investments are paying the bills.',c:[{l:'Enjoy the next few years',s:'',f:x=>{x.hb+=4;return'Life is good.'}}]};
   else e=pickEvent()||{id:'quiet',t:'A quiet few years',d:()=>'Nothing dramatic happened. Check your plan above: how much are you investing?',c:[{l:'Keep going',s:'',f:()=>'Steady progress.'}]};
   ev=e;s.turn++;
   const card=$('lCard');card.classList.remove('flip');void card.offsetWidth;card.classList.add('flip');
