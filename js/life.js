@@ -26,7 +26,10 @@ const BADGES=[
  ['frugal','Frugal legend','Stay frugal all game and invest 20%+']
 ];
 const getB=()=>st.get(BKEY)||{};
-let s=null,ev=null,busy=false;
+let s=null,ev=null,busy=false,phase=null,pend={};
+const RUN='wm-life-run';
+function save(){if(!s)return;st.set(RUN,{v:1,s:Object.assign({},s,{earn:[...s.earn]}),phase,evId:ev&&ev.id,pend})}
+const clearRun=()=>{try{localStorage.removeItem(RUN)}catch(e){}};
 
 /* ---------- money helpers ---------- */
 const debtTot=x=>x.cc+x.debts.reduce((a,d)=>a+d.bal,0);
@@ -178,11 +181,24 @@ const mood=()=>s.happy>=68?'happy':s.happy<42?'sad':'ok';
 
 function select(){
   const b=getB(),nb=Object.keys(b).length,best=st.get(BEST)||{};
-  root.innerHTML=`<div class="lsel"><h3>Choose your life</h3><p>Every run is different. Make choices from your first job to 65 and see where you end up.</p>
+  const run=st.get(RUN),ok=run&&run.v===1&&run.s&&run.s.age<65&&CHARS.some(c=>c.id===run.s.ch);
+  const rc=ok?CHARS.find(c=>c.id===run.s.ch):null;
+  root.innerHTML=`<div class="lsel">${ok?`<div class="lresume">${av(rc.av,'happy')}<div><span class="lck">Saved game</span><b>${run.s.name}, age ${run.s.age}</b><span>Net worth ${usd(nw(run.s))}</span></div><button class="btn big" id="lCont">Continue my life</button></div>`:''}
+  <h3>${ok?'Or start a new life':'Choose your life'}</h3><p>${ok?'Starting a new life replaces your saved game.':'Every run is different. Make choices from your first job to 65 and see where you end up.'}</p>
   <div class="lchars">${CHARS.map(c=>{const locked=c.lock&&(typeof c.lock==='number'?nb<c.lock:!b[c.lock]);
     return `<button class="lchar${locked?' locked':''}" data-id="${c.id}" ${locked?'disabled':''}>${av(c.av,locked?'ok':'happy')}<b>${c.n}</b><span>${locked?c.lockTxt:c.blurb}</span>${best[c.id]!=null&&!locked?`<em>Best: ${short(best[c.id])}</em>`:''}${locked?'<i class="lk">Locked</i>':''}</button>`}).join('')}</div>
   ${badgeGrid(b)}</div>`;
   root.querySelectorAll('.lchar:not(.locked)').forEach(el=>el.addEventListener('click',()=>begin(el.dataset.id)));
+  if(ok)$('lCont').addEventListener('click',()=>resume(run));
+}
+function findEv(id){return E.find(e=>e.id===id)||FIRST[id]||(id==='fi'?fiEvent:null)}
+function resume(run){
+  s=run.s;s.earn=new Set(s.earn||[]);s.notes=s.notes||[];s.lastRet=s.lastRet||[];
+  shownNW=null;play();
+  if(run.phase==='ff'&&run.pend&&run.pend.label){ev=findEv(run.evId);phase='ff';pend=run.pend;ffCard(pend.label,pend.msg,pend.yrs)}
+  else if(run.phase==='next'){phase='next';pend=run.pend||{};nextCard(pend.chips||'')}
+  else{const e=findEv(run.evId);s.turn=Math.max(0,(s.turn||1)-1);nextEvent(e||undefined)}
+  root.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
 function badgeGrid(b,fresh=new Set()){
   const n=Object.keys(b).length;
@@ -213,8 +229,8 @@ function play(){
     </div>
     <div class="lcard" id="lCard"></div>
   </div>`;
-  $('lRate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||s.retired)return;s.rate=+b.dataset.r;hud()});
-  $('lLife').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.life=+b.dataset.l;hud()});
+  $('lRate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||s.retired)return;s.rate=+b.dataset.r;hud();save()});
+  $('lLife').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.life=+b.dataset.l;hud();save()});
   new ResizeObserver(chart).observe($('lChart'));
   hud();
 }
@@ -259,15 +275,23 @@ function nextEvent(forced){
   const card=$('lCard');card.classList.remove('flip');void card.offsetWidth;card.classList.add('flip');
   card.innerHTML=`<div class="lck">Age ${s.age} · Life event</div><h3>${e.t}</h3><p>${e.d(s)}</p><div class="lch">${e.c.map((c,j)=>{const ok=!c.need||c.need(s);return `<button data-j="${j}" ${ok?'':'disabled'}><b>${c.l}</b>${c.s?`<span>${c.s}</span>`:''}${ok?'':'<em>Not enough cash</em>'}</button>`}).join('')}</div>`;
   card.querySelectorAll('.lch button').forEach(b=>b.addEventListener('click',()=>choose(+b.dataset.j)));
+  phase='event';pend={};save();
 }
 function choose(j){
   if(busy)return;busy=true;
   const c=ev.c[j],msg=c.f(s);s.used[ev.id]=(s.used[ev.id]||0)+1;if(ev.id==='crash')s.crashes++;
   hud(true);
   const yrs=Math.min(3,65-s.age);
-  $('lCard').innerHTML=`<div class="lck">You chose: ${c.l}</div><p class="lres">${msg}</p><button class="btn big" id="lFF">${yrs>0?`Fast-forward ${yrs} year${yrs>1?'s':''} ▶`:'See how your life turned out'}</button>`;
-  busy=false;
+  busy=false;phase='ff';pend={label:c.l,msg,yrs};save();
+  ffCard(c.l,msg,yrs);
+}
+function ffCard(label,msg,yrs){
+  $('lCard').innerHTML=`<div class="lck">You chose: ${label}</div><p class="lres">${msg}</p><button class="btn big" id="lFF">${yrs>0?`Fast-forward ${yrs} year${yrs>1?'s':''} ▶`:'See how your life turned out'}</button>`;
   $('lFF').addEventListener('click',()=>advance(yrs));
+}
+function nextCard(chips){
+  $('lCard').innerHTML=`<div class="lck">Age ${s.age}${chips?'':' · Welcome back'}</div>${chips?`<div class="lchips">${chips}</div>`:'<p class="lres">Pick up right where you left off.</p>'}<button class="btn big" id="lNext">Next life event</button>`;
+  $('lNext').addEventListener('click',()=>nextEvent());
 }
 function advance(yrs){
   if(busy)return;busy=true;$('lFF').disabled=true;
@@ -278,10 +302,10 @@ function advance(yrs){
     const chips=[`<span class="${v1>=v0?'up':'dn'}">Net worth ${v1>=v0?'+':''}${usd(v1-v0)}</span>`,`<span class="${avg>=0?'up':'dn'}">Market ${avg>=0?'+':''}${(avg*100).toFixed(1)}% a year</span>`];
     if(!s.retired&&s.salary>sal0)chips.push(`<span class="up">Salary now ${usd(s.salary)}</span>`);
     if(s.cc>500)chips.push(`<span class="dn">Credit card debt ${usd(s.cc)}</span>`);
-    s.notes.forEach(n=>chips.push(`<span class="up">${n}</span>`));
+    s.notes.forEach(n=>chips.push(`<span class="${/maxed|stop investing/.test(n)?'dn':'up'}">${n}</span>`));
     if(s.age>=65){finish();return}
-    $('lCard').innerHTML=`<div class="lck">Age ${s.age}</div><div class="lchips">${chips.join('')}</div><button class="btn big" id="lNext">Next life event</button>`;
-    $('lNext').addEventListener('click',nextEvent);
+    phase='next';pend={chips:chips.join('')};save();
+    nextCard(pend.chips);
   };
   stepY();
 }
@@ -296,6 +320,7 @@ function persona(){
     gen:['The Giver','You showed up for the people you love. That counts for a lot.']})[top];
 }
 function finish(){
+  clearRun();phase=null;
   const v=nw(s),b=getB(),fresh=new Set();
   if(v>=1e6)s.earn.add('millionaire');if(v>=3e6)s.earn.add('multi');
   if(s.retAge&&s.retAge<60)s.earn.add('early');if(s.retAge&&s.retAge<50)s.earn.add('ultra');
