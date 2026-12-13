@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wealth Mindset POV toolkit</title>
+<meta name="claude:search" content="A free interactive money toolkit from the Wealth Mindset POV YouTube channel. It opens on an animated illustrated street scene comparing two neighbors' net worth and three game tiles, each opening its own screen where players guess who ends up richer and by how much in an animated money race with cartoon avatars, plan a savings goal on a live chart, and swipe expenses into need or want against the clock. Sunny orange, yellow, red and white, like a bright cartoon YouTube thumbnail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f0e4,#0c1322);--ink:light-dark(#14213d,#f7f0e4);--navy:#14213d;--navy2:#1f2f52;--cream:#f7f0e4;--red:#d62828;--gold:#f2b134;--green:#2bb673;--muted:light-dark(#4a5470,#b9c0d4);--line:light-dark(#14213d,#3a4a6e);--card:light-dark(#fff,#16213a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button,input{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0;font-weight:700;padding:0 18px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.small{font-size:13px;color:var(--muted)}
+.btn{background:var(--red);color:#fff;box-shadow:0 5px 0 #8f1717;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #8f1717}
+.btn.big{font-size:21px;min-height:62px;padding:0 34px;border-radius:16px}
+.btn.lite{background:var(--cream);color:var(--navy);box-shadow:0 5px 0 #b9ad96}
+.btn:disabled{background:#3a4a6e;color:#b9c0d4;box-shadow:none;cursor:not-allowed}
+.view[hidden]{display:none}
+.topbar{background:var(--navy);color:var(--cream);position:sticky;top:0;z-index:20;border-bottom:1px solid #2c3b5e}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--cream);text-decoration:none;font-weight:800;min-height:44px;padding:0 14px 0 10px;border-radius:12px;background:var(--navy2)}
+.back:hover{background:#2c3b5e}
+.tnav{display:flex;gap:6px}
+.tnav a{color:#b9c0d4;text-decoration:none;font-weight:700;font-size:14px;padding:8px 10px;border-radius:10px}
+.tnav a.on{color:var(--navy);background:var(--gold)}
+@media(max-width:760px){.tnav{display:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--navy);color:var(--cream);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:center;padding-top:26px;padding-bottom:30px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(214,40,40,.3)}
+.hero h1{font-size:clamp(38px,7.5vw,64px);margin:14px 0 10px}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:17px;max-width:44ch;margin:0 0 20px;color:#d9dcea}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero nav a{color:var(--cream);border:2px solid #3a4a6e;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;text-decoration:none}
+.hero nav a:hover{border-color:var(--gold)}
+.scene{border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);background:#ffd99a}
+.scene svg{display:block;width:100%;height:auto}
+.yr{font-weight:800}
+</style>
+<div class="view" data-v="home">
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="brand"><i></i>Wealth Mindset POV</div>
+      <h1>Same salary.<br><span>Different life.</span></h1>
+      <p>Two neighbors earn the exact same paycheck. Watch what happens to their money, then live your own money life from 22 to 65.</p>
+      <div class="ctas"><button class="btn big" id="heroPlay">Play the Life Simulator</button><a href="#richer" class="small" style="color:#4a2508;font-weight:600" id="heroBest"></a></div>
+      
+    </div>
+    <div class="scene" aria-label="Animated scene: you in a modest house investing, your neighbor with a big house, truck and boat on payments. Their net worth counters race over 20 years.">
+      <svg id="heroSvg" viewBox="0 0 800 460" role="img">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf87"/><stop offset="1" stop-color="#fff1d6"/></linearGradient>
+        </defs>
+        <rect width="800" height="460" fill="url(#sky)"/>
+        <circle cx="400" cy="120" r="54" fill="#ffe39c"/><circle cx="400" cy="120" r="38" fill="#ffd35c"/>
+        <g fill="#fff" opacity=".85"><ellipse cx="120" cy="70" rx="46" ry="14"/><ellipse cx="150" cy="60" rx="30" ry="14"/><ellipse cx="640" cy="90" rx="50" ry="14"/><ellipse cx="672" cy="80" rx="30" ry="13"/></g>
+        <path d="M0 300 Q200 270 400 292 T800 286 V460 H0Z" fill="#7cb66a"/>
+        <rect y="380" width="800" height="80" fill="#5b6270"/><g fill="#f2d36b"><rect x="30" y="416" width="60" height="7" rx="3"/><rect x="170" y="416" width="60" height="7" rx="3"/><rect x="310" y="416" width="60" height="7" rx="3"/><rect x="450" y="416" width="60" height="7" rx="3"/><rect x="590" y="416" width="60" height="7" rx="3"/><rect x="730" y="416" width="60" height="7" rx="3"/></g>
+        <rect y="370" width="800" height="12" fill="#c9c2b4"/>
+        <line x1="400" y1="200" x2="400" y2="380" stroke="#14213d" stroke-width="3" stroke-dasharray="8 8" opacity=".35"/>
+        <!-- left: modest house -->
+        <g>
+          <rect x="60" y="230" width="190" height="140" fill="#b5473a"/>
+          <path d="M45 236 L155 168 L265 236Z" fill="#5a2a24"/>
+          <rect x="90" y="262" width="44" height="40" fill="#fff4d6" stroke="#fff" stroke-width="4"/>
+          <rect x="176" y="282" width="44" height="88" fill="#5a2a24"/><circle cx="211" cy="328" r="3" fill="#f2b134"/>
+          <rect x="70" y="352" width="170" height="18" fill="#8c3a2f"/>
+          <!-- old pickup -->
+          <g transform="translate(250 322)"><rect x="0" y="16" width="120" height="30" rx="6" fill="#c7372f"/><path d="M60 16 V0 H96 L112 16Z" fill="#c7372f"/><path d="M66 14 V4 H92 L103 14Z" fill="#cfe6f2"/><circle cx="26" cy="48" r="11" fill="#222"/><circle cx="26" cy="48" r="4" fill="#999"/><circle cx="96" cy="48" r="11" fill="#222"/><circle cx="96" cy="48" r="4" fill="#999"/></g>
+          <!-- you -->
+          <g id="youFig" transform="translate(98 290)"></g>
+          <g transform="translate(40 190)"><path d="M0 0 h46 l-6 12" fill="none" stroke="#14213d" stroke-width="3"/><text x="2" y="-6" font-size="20" font-weight="900" fill="#14213d">YOU</text></g>
+        </g>
+        <!-- right: big house -->
+        <g>
+          <rect x="520" y="196" width="250" height="174" fill="#d9d4c7"/>
+          <path d="M500 204 L645 130 L790 204Z" fill="#4b5563"/>
+          <g fill="#cfe6f2" stroke="#fff" stroke-width="4"><rect x="545" y="222" width="46" height="40"/><rect x="700" y="222" width="46" height="40"/><rect x="545" y="290" width="46" height="40"/></g>
+          <rect x="620" y="282" width="52" height="88" fill="#4b5563"/>
+          <rect x="700" y="290" width="58" height="80" fill="#aaa49a"/>
+          <!-- boat -->
+          <g transform="translate(560 318)"><path d="M0 18 H120 L104 44 H14Z" fill="#fff" stroke="#14213d" stroke-width="2"/><rect x="30" y="2" width="44" height="16" rx="3" fill="#2f6fae"/><rect x="0" y="44" width="120" height="6" fill="#555"/><circle cx="34" cy="54" r="7" fill="#222"/><circle cx="86" cy="54" r="7" fill="#222"/></g>
+          <!-- new truck -->
+          <g transform="translate(410 318)"><rect x="0" y="16" width="138" height="34" rx="6" fill="#20242c"/><path d="M66 16 V-2 H108 L128 16Z" fill="#20242c"/><path d="M72 14 V4 H104 L118 14Z" fill="#9fc3dc"/><rect x="4" y="22" width="56" height="5" fill="#3a404c"/><circle cx="30" cy="52" r="13" fill="#111"/><circle cx="30" cy="52" r="5" fill="#bbb"/><circle cx="110" cy="52" r="13" fill="#111"/><circle cx="110" cy="52" r="5" fill="#bbb"/></g>
+          <g id="nbrFig" transform="translate(676 290)"></g>
+          <g transform="translate(560 98)"><g style="animation:bob 3s ease-in-out infinite"><rect x="0" y="0" width="196" height="40" rx="10" fill="#d62828"/><text x="98" y="26" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">Payments: $1,450/mo</text></g></g>
+        </g>
+        <!-- counters -->
+        <g transform="translate(36 30)">
+          <rect width="210" height="96" rx="16" fill="#2b1300"/>
+          <text x="16" y="28" font-size="14" font-weight="600" fill="#f3d2a6">Your net worth</text>
+          <text id="cYou" x="16" y="72" font-size="34" font-weight="900" fill="#2bb673">$0</text>
+        </g>
+        <g transform="translate(554 30)">
+          <rect width="210" height="60" rx="16" fill="#2b1300"/>
+          <text x="16" y="24" font-size="13" font-weight="600" fill="#f3d2a6">Neighbor's net worth</text>
+          <text id="cNbr" x="16" y="50" font-size="22" font-weight="900" fill="#f2b134">$0</text>
+        </g>
+        <g transform="translate(400 250)"><rect x="-58" y="-22" width="116" height="40" rx="20" fill="#fff" stroke="#14213d" stroke-width="3"/><text id="cYr" x="0" y="6" text-anchor="middle" font-size="18" font-weight="900" fill="#14213d">Year 0</text></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+.tiles{padding:36px 0 44px}
+.tiles h2{font-size:clamp(28px,5vw,40px);margin-bottom:4px}
+.tiles .sub{margin:0 0 20px;color:var(--muted)}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.tile{display:flex;flex-direction:column;text-decoration:none;color:var(--cream);background:var(--navy);border-radius:24px;overflow:hidden;box-shadow:0 10px 24px rgba(20,33,61,.25);transition:transform .15s}
+.tile:hover{transform:translateY(-4px)}
+.tile .art{height:170px;display:grid;place-items:center;position:relative}
+.tile .art svg{height:150px;width:auto}
+.tile .tx{padding:16px 18px 20px}
+.tile h3{font-size:24px;margin-bottom:6px}
+.tile p{margin:0 0 14px;color:#d9dcea;font-size:15px}
+.tile .go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;box-shadow:0 4px 0 #8f1717}
+.tile-big{margin-bottom:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tile-big .art{height:auto;min-height:200px}
+@media(max-width:700px){.tile-big{grid-template-columns:minmax(0,1fr)}.tile-big .art{min-height:180px}}
+.tile .badge{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--navy);font-weight:800;font-size:12px;border-radius:999px;padding:3px 10px}
+</style>
+<section class="tiles">
+  <div class="wrap">
+    <h2>Pick your challenge</h2>
+    <p class="sub">Live a whole money life, beat today's challenge, and train your instincts.</p>
+    <a id="dailyBanner" href="#daily"></a>
+    <a class="tile tile-big" href="#life">
+      <div class="art" style="background:#2b1300" id="tArtL"><span class="badge">New · Most addictive</span></div>
+      <div class="tx"><h3>Life Simulator</h3><p>Start at 22 with a job and some debt. Cars, weddings, crashes, layoffs: every choice changes your future. Where will you be at 65?</p><span class="go">Start a life</span></div>
+    </a>
+    <div class="tgrid">
+      <a class="tile" href="#richer">
+        <div class="art" style="background:#ff8a1f" id="tArt1"><span class="badge">Start here</span></div>
+        <div class="tx"><h3>Who ends up richer?</h3><p>Two people, two money choices. Pick the winner, guess the gap, watch the money race.</p><span class="go">Play</span></div>
+      </a>
+      <a class="tile" href="#planner">
+        <div class="art" style="background:#2bb673">
+          <svg viewBox="0 0 200 140" aria-hidden="true"><rect x="10" y="10" width="180" height="120" rx="14" fill="#fff"/><line x1="24" y1="40" x2="176" y2="40" stroke="#e07800" stroke-width="3" stroke-dasharray="7 6"/><text x="176" y="32" text-anchor="end" font-size="12" font-weight="800" fill="#e07800">GOAL</text><polygon points="24,116 60,104 96,88 132,66 168,42 168,116" fill="#2bb673" opacity=".25"/><polyline points="24,116 60,104 96,88 132,66 168,42" fill="none" stroke="#2bb673" stroke-width="4" stroke-linejoin="round"/><circle cx="168" cy="42" r="7" fill="#f7f0e4" stroke="#2bb673" stroke-width="3"/></svg>
+        </div>
+        <div class="tx"><h3>Savings planner</h3><p>Set a goal and see exactly when you'll hit it, and what it takes to get there faster.</p><span class="go">Plan</span></div>
+      </a>
+      <a class="tile" href="#need-or-want">
+        <div class="art" style="background:#d62828">
+          <svg viewBox="0 0 200 140" aria-hidden="true"><rect x="52" y="26" width="104" height="96" rx="12" fill="#f7f0e4" opacity=".55" transform="rotate(-8 104 74)"/><rect x="48" y="20" width="104" height="96" rx="12" fill="#f7f0e4" transform="rotate(7 100 68)"/><text x="100" y="72" text-anchor="middle" font-size="16" font-weight="900" fill="#14213d" transform="rotate(7 100 68)">Daily latte</text><g transform="rotate(-12 80 40)"><rect x="50" y="28" width="62" height="24" rx="5" fill="#f7f0e4" stroke="#2b7a5b" stroke-width="3"/><text x="81" y="45" text-anchor="middle" font-size="13" font-weight="900" fill="#2b7a5b">NEED?</text></g><g transform="rotate(12 130 100)"><rect x="100" y="88" width="64" height="24" rx="5" fill="#f7f0e4" stroke="#d62828" stroke-width="3"/><text x="132" y="105" text-anchor="middle" font-size="13" font-weight="900" fill="#d62828">WANT?</text></g></svg>
+        </div>
+        <div class="tx"><h3>Need or want?</h3><p>60 seconds on the clock. Swipe each expense and build your streak.</p><span class="go">Swipe</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+</div>
+
+<style>
+#v-richer{background:var(--navy2);min-height:calc(100vh - 60px);color:var(--cream);padding:34px 0 46px;scroll-margin-top:0}
+#v-richer h2{font-size:clamp(30px,5.5vw,44px)}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.rhead p{margin:6px 0 0;color:#d9dcea;max-width:58ch}
+.rbox{max-width:900px;margin:20px auto 0;background:var(--navy);border-radius:24px;padding:20px;position:relative;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.rstart{text-align:center;padding:14px 6px}
+.rstart .avs{display:flex;justify-content:center;gap:18px;margin-bottom:10px}
+.rstart .avs svg{width:110px;height:110px;animation:bob 2.6s ease-in-out infinite}
+.rstart .avs svg:last-child{animation-delay:-1.3s}
+.vs{align-self:center;font-weight:900;font-size:28px;color:var(--gold)}
+.rhud{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.dots{display:flex;gap:6px}
+.dots i{width:14px;height:14px;border-radius:50%;background:#3a4a6e;transition:background .3s}
+.dots i.cur{background:var(--cream)}.dots i.ok{background:var(--green)}.dots i.mid{background:var(--gold)}.dots i.bad{background:var(--red)}
+.sc{font-weight:800;font-size:15px}.sc b{font-size:24px;color:var(--gold);display:inline-block}
+.sc b.bump{animation:pop .5s}
+.rtitle{font-size:clamp(22px,4.5vw,30px);font-weight:800;line-height:1.15;margin:16px 0 2px}
+.rsrc{font-size:14px;color:#b9c0d4;margin-bottom:14px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
+@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.duo .vs{display:none}}
+.pc{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;background:var(--cream);color:var(--navy);border:4px solid var(--cream);border-radius:20px;padding:12px 12px 14px;font-weight:500;transition:transform .15s,border-color .15s,box-shadow .15s;animation:pop .45s both}
+.pc:nth-child(3){animation-delay:.08s}
+.pc:hover{transform:translateY(-3px)}
+.pc svg{width:96px;height:96px}
+.pc .nm{font-size:20px;font-weight:900;margin:2px 0 6px}
+.pc ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.35}
+.pc li{padding:5px 0;border-top:1px dashed #d6cbb6}
+.pc.sel{border-color:var(--gold);box-shadow:0 0 0 4px var(--gold);transform:translateY(-4px)}
+.pc.win{border-color:var(--green);box-shadow:0 0 0 4px var(--green)}
+.pc.lose{opacity:.6;transform:scale(.97)}
+.tag{display:inline-block;margin-top:8px;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
+.guess{margin-top:16px;background:var(--navy2);border-radius:18px;padding:18px;text-align:center}
+.guess label{font-weight:700;font-size:17px}
+.gval{font-size:clamp(38px,8vw,54px);font-weight:900;color:var(--gold);line-height:1.1;margin:4px 0}
+.grow{display:flex;align-items:center;gap:10px}
+.grow input{flex:1;accent-color:var(--red);height:44px}
+.nudge{background:var(--cream);color:var(--navy);min-width:48px;font-size:24px;padding:0}
+.gscale{display:flex;justify-content:space-between;font-size:13px;color:#b9c0d4;padding:0 58px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.chips button{min-height:36px;padding:0 12px;border-radius:999px;background:#2c3b5e;color:var(--cream);font-size:14px;font-weight:600}
+.reveal{margin-top:16px;background:var(--navy2);border-radius:18px;padding:16px}
+.race{position:relative}
+.race svg{display:block;width:100%;height:240px}
+.ryear{position:absolute;left:12px;top:8px;font-weight:900;font-size:22px;color:var(--cream)}
+.verdict{font-size:clamp(20px,4vw,26px);font-weight:900;margin:12px 0 6px;animation:pop .5s both}
+.pts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.pts div{background:var(--navy);border-radius:14px;padding:10px 12px}
+.pts span{display:block;font-size:14px;color:#b9c0d4}
+.pts b{font-size:24px;color:var(--gold)}
+.lesson{margin-top:12px;font-size:16px}
+.ractions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;align-items:center}
+.watch{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--cream);color:var(--cream);font-weight:700;text-decoration:none}
+.watch:hover{background:var(--cream);color:var(--navy)}
+.floatpts{position:absolute;left:50%;top:40%;transform:translateX(-50%);font-size:44px;font-weight:900;color:var(--gold);pointer-events:none;text-shadow:0 3px 0 #8a5a00;animation:rise 1.3s ease-out forwards}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,20px) scale(.7)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-90px) scale(1)}}
+.rend{text-align:center;padding:8px 4px}
+.rend h3{font-size:64px;color:var(--gold);animation:pop .6s both}
+.rend .rk{font-weight:900;font-size:22px;margin-top:4px}
+.rmiss{list-style:none;padding:0;margin:14px auto;max-width:560px;text-align:left}
+.rmiss a{display:block;background:var(--navy2);color:var(--cream);border-radius:12px;padding:12px 14px;margin:8px 0;text-decoration:none;font-weight:600}
+.rmiss a:hover{background:#2c3b5e}
+.endbtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
+</style>
+<div class="view" data-v="richer" hidden>
+<div class="topbar"><div class="wrap"><a class="back" href="#">← Home</a><nav class="tnav"><a href="#life">Life sim</a><a href="#daily">Daily</a><a href="#richer">Richer?</a><a href="#planner">Planner</a><a href="#need-or-want">Need or want?</a></nav></div></div>
+<section id="v-richer">
+  <div class="wrap">
+    <div class="rhead">
+      <div>
+        <h2 id="rHeadT">Who ends up richer?</h2>
+        <p id="rHeadP">Pick the winner for 100 points. Guess how much richer they end up for up to 400 more. New numbers every game.</p>
+      </div>
+    </div>
+    <div class="rbox" id="rbox">
+      <div id="rStartV" class="rstart">
+        <div class="avs" id="startAvs"></div>
+        <p style="font-size:18px;margin:6px 0 16px">Picking the winner is easy. Guessing the gap is where it gets hard.</p>
+        <button class="btn big" id="rStartB">Start the game</button>
+        <p class="small" style="color:var(--sub)" id="rBestL"></p>
+      </div>
+      <div id="rPlayV" hidden>
+        <div class="rhud"><div class="dots" id="dots"></div><div class="sc">Score <b id="rScore">0</b></div></div>
+        <div class="rtitle" id="rTitle"></div>
+        <div class="rsrc" id="rSrc"></div>
+        <div class="duo" id="duo"></div>
+        <div class="guess" id="guess">
+          <label for="gap">How much richer will <span id="gWho">the winner</span> be?</label>
+          <div class="gval" id="gVal">$0</div>
+          <div class="grow"><button class="nudge" data-d="-12" aria-label="Lower guess">−</button><input type="range" id="gap" min="0" max="1000" step="1" value="500"><button class="nudge" data-d="12" aria-label="Higher guess">+</button></div>
+          <div class="gscale"><span>$1K</span><span>$3M</span></div>
+          <div class="chips" id="chips"></div>
+          <button class="btn big" id="lockB" disabled>Pick a person first</button>
+        </div>
+        <div class="reveal" id="rRev" hidden></div>
+      </div>
+      <div id="rEndV" class="rend" hidden>
+        <div class="small" style="color:var(--sub)">Final score</div>
+        <h3 id="rFinal"></h3>
+        <div class="small" style="color:var(--sub)" id="rOutOf"></div>
+        <div class="rk" id="rRank"></div>
+        <p id="rEndMsg" style="max-width:52ch;margin:10px auto"></p>
+        <ul class="rmiss" id="rMiss"></ul>
+        <div class="endbtns"><button class="btn big" id="rAgain">Play again</button><button class="btn lite big" id="rCopy">Share my score</button></div>
+        <p class="small" style="color:var(--sub)" id="rCopyMsg"></p>
+      </div>
+    </div>
+    <p class="small" style="color:var(--sub);max-width:900px;margin:14px auto 0">Assumes an 8% average yearly stock-market return unless a round says otherwise, compounded monthly, before inflation and taxes. Illustrative only, not financial advice.</p>
+  </div>
+</section>
+</div>
+<canvas id="confetti"></canvas>
+<div class="view" data-v="daily" hidden>
+<div class="topbar"><div class="wrap"><a class="back" href="#">← Home</a><nav class="tnav"><a href="#life">Life sim</a><a href="#daily">Daily</a><a href="#richer">Richer?</a><a href="#planner">Planner</a><a href="#need-or-want">Need or want?</a></nav></div></div>
+<style>
+#v-daily{background:var(--yel);color:#2b1300;padding:34px 0 48px;min-height:calc(100vh - 60px)}
+.dbox{max-width:560px;margin:0 auto;background:#fff;border-radius:24px;padding:26px 22px;text-align:center;box-shadow:0 10px 0 #d99a1f}
+.dnum{font-weight:800;color:var(--red);font-size:15px;letter-spacing:.02em}
+.dgrid{display:flex;justify-content:center;gap:12px;margin:16px 0}
+.dgrid i{width:64px;height:64px;border-radius:14px;background:#f3dfc0;animation:pop .4s both}
+.dgrid i:nth-child(2){animation-delay:.1s}.dgrid i:nth-child(3){animation-delay:.2s}
+.dgrid i.ok{background:#2bb673}.dgrid i.mid{background:#f2b134}.dgrid i.bad{background:#d62828}
+.dh{font-size:clamp(22px,4.5vw,28px);margin:4px 0 8px}
+.dsub{color:#5a3a1a;margin:0 0 18px}
+.dscore{font-size:64px;font-weight:900;color:var(--red);line-height:1}
+.dscore small{font-size:22px;color:#9a6a3a}
+.dflame{font-weight:800;font-size:18px;margin:10px 0 16px}
+.dnext{color:#5a3a1a;margin:16px 0 4px}.dnext b{font-variant-numeric:tabular-nums;color:#2b1300}
+.dstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.dstats div{background:var(--peach);border-radius:12px;padding:10px 4px}
+.dstats b{display:block;font-size:22px}.dstats span{font-size:12px;color:#7a4a1c}
+.dmore{margin-top:16px;color:#5a3a1a}.dmore a{color:#2b1300;font-weight:800}
+</style>
+<section id="v-daily"><div class="wrap">
+  <h2 style="font-size:clamp(30px,5.5vw,44px);margin-bottom:6px">Daily challenge</h2>
+  <p style="margin:0 0 18px;color:#4a2508;max-width:58ch">A new challenge every day at midnight. Everyone gets the same three rounds. Keep your streak alive.</p>
+  <div class="dbox" id="dailyBox"></div>
+</div></section>
+</div>
+
+<div class="view" data-v="life" hidden>
+<div class="topbar"><div class="wrap"><a class="back" href="#">← Home</a><nav class="tnav"><a href="#life">Life sim</a><a href="#daily">Daily</a><a href="#richer">Richer?</a><a href="#planner">Planner</a><a href="#need-or-want">Need or want?</a></nav></div></div>
+<style>
+#v-life{background:var(--yel);color:#2b1300;padding:30px 0 48px;min-height:calc(100vh - 60px)}
+#lifeRoot{max-width:900px;margin:0 auto}
+.lsel h3{font-size:clamp(28px,5vw,40px)}.lsel>p{color:#4a2508;margin:6px 0 18px;max-width:58ch}
+.lchars{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.lchar{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:#fff;color:#2b1300;border-radius:20px;padding:14px;box-shadow:0 6px 0 #d99a1f;position:relative;font-weight:500;transition:transform .15s}
+.lchar:hover{transform:translateY(-3px)}
+.lchar svg{width:92px;height:92px}.lchar b{font-size:20px;font-weight:900}.lchar span{font-size:14px;color:#5a3a1a}.lchar em{font-style:normal;font-weight:800;color:#2b7a5b;font-size:14px}
+@media(max-width:600px){.lchar{display:grid;grid-template-columns:72px minmax(0,1fr);text-align:left;align-items:center;gap:2px 12px}.lchar svg{width:72px;height:72px;grid-row:span 3}}
+.lchar.locked{opacity:.65;cursor:not-allowed}.lchar.locked svg{filter:grayscale(1) brightness(.6)}
+.lk{position:absolute;top:10px;right:10px;font-style:normal;background:#2b1300;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px}
+.lbadges{margin-top:24px;background:#fff;border-radius:20px;padding:16px}
+.lbadges h4{margin:0 0 10px;font-size:18px;font-weight:900}.lbadges h4 span{color:var(--red)}
+.lbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+.lb{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 8px;align-items:center;background:#f6eee2;border-radius:12px;padding:8px;opacity:.6}
+.lb i{grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;background:#e2d2b9;color:#fff}
+.lb b{font-size:13px;line-height:1.2}.lb span{font-size:11px;color:#7a4a1c;line-height:1.2}
+.lb.on{opacity:1;background:var(--peach)}.lb.on i{background:var(--gold);color:#2b1300}
+.lb.new{box-shadow:0 0 0 3px var(--red);animation:pop .6s both}
+.lgame{background:#fff;border-radius:24px;padding:16px;box-shadow:0 10px 0 #d99a1f}
+.lhud{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lwho{display:flex;align-items:center;gap:10px}.lwho svg{width:64px;height:64px}.lwho b{display:block;font-size:18px;font-weight:900}.lwho span{color:#7a4a1c;font-weight:600}
+.lnw{text-align:right}.lnw span{display:block;font-size:13px;color:#7a4a1c;font-weight:600}.lnw b{font-size:clamp(28px,6vw,40px);font-weight:900;color:#2b7a5b;font-variant-numeric:tabular-nums}.lnw b.neg,.lbig.neg{color:var(--red)}
+.ltl{height:8px;background:#f3dfc0;border-radius:6px;margin:10px 0;overflow:hidden}.ltl div{height:100%;background:var(--sun);border-radius:6px;transition:width .4s}
+.lstats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+@media(max-width:600px){.lstats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lstats div{background:var(--peach);border-radius:12px;padding:8px}.lstats span{display:block;font-size:12px;color:#7a4a1c}.lstats b{font-size:15px;font-variant-numeric:tabular-nums}.lstats .bad b{color:var(--red)}
+.lhap{display:grid;grid-template-columns:auto minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:10px 0 4px;font-size:14px;font-weight:700}
+.lbar{height:12px;background:#f3dfc0;border-radius:8px;overflow:hidden}.lbar i{display:block;height:100%;border-radius:8px;transition:width .4s,background .4s}
+.lchart{display:block;width:100%;height:150px;margin:6px 0}
+.lplan{background:var(--peach);border-radius:16px;padding:12px;display:grid;gap:10px}
+.lpl{display:block;font-size:13px;font-weight:800;margin-bottom:4px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{min-height:40px;padding:0 12px;border-radius:10px;background:#fff;color:#2b1300;border:2px solid #f0d2a6;font-size:14px}
+.seg button.on{background:#2b1300;color:#fff;border-color:#2b1300}.seg button:disabled{opacity:.4}
+.lhint{margin:0;font-size:14px;color:#5a3a1a}.lhint .bad{color:var(--red)}
+.lcard{margin-top:14px;background:#2b1300;color:#fff3e0;border-radius:20px;padding:18px}
+.lcard.flip{animation:pop .45s both}
+.lck{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.02em}
+.lcard h3{font-size:clamp(22px,4.5vw,28px);margin:6px 0}.lcard p{margin:0 0 14px;color:#f3d2a6}
+.lch{display:grid;gap:10px}
+.lch button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:#fff3e0;color:#2b1300;padding:12px 14px;min-height:56px;border-radius:14px;box-shadow:0 4px 0 #c99a62}
+.lch button:hover{background:#fff}.lch button b{font-size:17px}.lch button span{font-size:14px;color:#7a4a1c;font-weight:500}.lch button em{font-style:normal;font-size:13px;color:var(--red)}
+.lch button:disabled{opacity:.5;cursor:not-allowed}
+.lres{font-size:18px;color:#fff3e0!important}
+.lchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}.lchips span{border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;animation:pop .4s both}
+.lchips .up{background:#2bb673;color:#fff}.lchips .dn{background:var(--red);color:#fff}
+.lend{background:#fff;border-radius:24px;padding:22px;text-align:center;box-shadow:0 10px 0 #d99a1f}
+.lend-av svg{width:130px;height:130px;animation:bob 2.6s ease-in-out infinite}
+.lend h3{font-size:clamp(28px,5.5vw,40px);margin:4px 0}
+.lend .lck{color:var(--red)}
+.lbig{font-size:clamp(44px,10vw,72px);font-weight:900;color:#2b7a5b;line-height:1.05;animation:pop .6s both}
+.lsub{color:#7a4a1c;font-weight:600}
+.ltoday{display:inline-block;margin-top:8px;background:var(--peach);border-radius:999px;padding:4px 14px;font-size:14px;color:#5a3a1a}
+.lper{background:var(--sun);color:#2b1300;border-radius:16px;padding:14px;margin:16px auto;max-width:520px}.lper b{display:block;font-size:24px;font-weight:900}.lper span{font-size:15px}
+.lready{max-width:520px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-weight:700;text-align:left}
+.lready small{grid-column:1/-1;font-weight:500;color:#5a3a1a;font-size:14px}
+.lfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+@media(max-width:600px){.lfacts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lfacts div{background:var(--peach);border-radius:12px;padding:10px}.lfacts span{display:block;font-size:12px;color:#7a4a1c}.lfacts b{font-size:18px}
+.lunlock{background:#2b1300;color:#fff;border-radius:14px;padding:12px;font-weight:600;margin-bottom:6px;animation:pop .6s both}.lunlock b{color:var(--gold)}
+.lmore{margin-top:14px;color:#5a3a1a}.lmore a{color:#2b1300;font-weight:800}
+.shm{position:fixed;inset:0;background:rgba(43,19,0,.6);z-index:60;display:grid;place-items:center;padding:16px}
+.shm[hidden]{display:none}
+.shm-box{background:#fff;color:#2b1300;border-radius:22px;padding:16px;width:min(420px,100%);max-height:92vh;overflow:auto;text-align:center}
+.shm-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:18px}
+.shm-x{background:#f3dfc0;color:#2b1300;min-width:44px;font-size:24px;padding:0}
+.shm-box img{width:100%;border-radius:14px;display:block;min-height:120px;background:#ffe2b8}
+.shm-hint{font-size:13px;color:#7a4a1c;margin:8px 0}
+.shm-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.shm-msg{font-size:14px;font-weight:600;white-space:pre-line;margin:10px 0 0}
+#dailyBanner{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#2b1300;color:#fff3e0;border-radius:20px;padding:14px 16px;margin-bottom:18px;text-decoration:none;box-shadow:0 6px 0 #6b3b10}
+#dailyBanner .db-l{display:flex;flex-direction:column}
+.db-k{font-size:13px;font-weight:800;color:var(--gold)}#dailyBanner b{font-size:18px}#dailyBanner .db-l span:last-child{font-size:14px;color:#f3d2a6}
+#dailyBanner .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;flex:none}
+</style>
+<section id="v-life"><div class="wrap"><div id="lifeRoot"></div></div></section>
+</div>
+
+
+<style>
+#v-planner{padding:34px 0 46px;min-height:calc(100vh - 60px)}
+#v-planner h2,#v-needs h2{font-size:clamp(30px,5.5vw,44px);margin-bottom:6px}
+.grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px;margin-top:16px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px}
+label.f{display:block;font-weight:700;font-size:15px;margin-top:12px}
+input[type=number],input[type=text]{width:100%;min-height:46px;font-size:16px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.presets button{min-height:40px;border-radius:999px;font-size:14px;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.presets button.on{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.result{background:var(--navy);color:var(--cream);border-radius:20px;padding:22px}
+.pbig{font-size:clamp(36px,7vw,54px);font-weight:900;line-height:1.02;margin:4px 0 6px;color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.stats div{background:var(--navy2);border-radius:14px;padding:10px 12px}
+.stats span{font-size:13px;color:#b9c0d4}
+.stats b{display:block;font-size:20px}
+#pChart{display:block;width:100%;height:220px}
+.deadline{margin-top:14px;background:var(--cream);color:var(--navy);border-radius:14px;padding:14px}
+.deadline b{font-size:22px;color:var(--red)}
+@media(max-width:480px){.stats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="view" data-v="planner" hidden>
+<div class="topbar"><div class="wrap"><a class="back" href="#">← Home</a><nav class="tnav"><a href="#life">Life sim</a><a href="#daily">Daily</a><a href="#richer">Richer?</a><a href="#planner">Planner</a><a href="#need-or-want">Need or want?</a></nav></div></div>
+<section id="v-planner">
+  <div class="wrap">
+    <h2>Savings goal planner</h2>
+    <p style="margin:0;max-width:60ch;color:var(--muted)">Pick a preset or type your own numbers and watch the chart move. Your inputs stay on this device.</p>
+    <div class="grid">
+      <div class="box">
+        <div class="presets" id="presets"></div>
+        <label class="f" for="gName">What are you saving for?</label>
+        <input id="gName" type="text" maxlength="40">
+        <div class="two">
+          <div><label class="f" for="gAmt">Goal ($)</label><input id="gAmt" type="number" min="0" step="50" inputmode="decimal"></div>
+          <div><label class="f" for="gNow">Saved already ($)</label><input id="gNow" type="number" min="0" step="50" inputmode="decimal"></div>
+        </div>
+        <div class="two">
+          <div><label class="f" for="gMo">Monthly deposit ($)</label><input id="gMo" type="number" min="0" step="10" inputmode="decimal"></div>
+          <div><label class="f" for="gApr">Interest (APY %)</label><input id="gApr" type="number" min="0" max="20" step="0.1" inputmode="decimal"></div>
+        </div>
+        <label class="f" for="gBy">Want it done in how many months?</label>
+        <input id="gBy" type="number" min="1" max="600" step="1" inputmode="numeric">
+        <p class="small">A high-yield savings account usually pays far more than a regular one. Check your bank's current rate.</p>
+      </div>
+      <div class="result" aria-live="polite">
+        <div style="font-weight:700" id="rLead"></div>
+        <div class="pbig" id="rWhen"></div>
+        <div id="rDate" style="color:var(--sub)"></div>
+        <svg id="pChart" role="img" aria-label="Balance growing toward the goal over time"></svg>
+        <div class="stats">
+          <div><span>You put in</span><b id="sIn"></b></div>
+          <div><span>Interest earns</span><b id="sInt" style="color:var(--green)"></b></div>
+          <div><span>Final balance</span><b id="sEnd"></b></div>
+        </div>
+        <div class="deadline" id="dl"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<style>
+#v-needs{background:var(--red);color:#fff;padding:34px 0 48px;min-height:calc(100vh - 60px)}
+#v-needs .lead{margin:0;max-width:60ch;color:#ffe3e3}
+.arena{max-width:620px;margin:20px auto 0;background:var(--navy);border-radius:24px;padding:20px;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.25);position:relative}
+.hud{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;align-items:center}
+.hud b{font-size:22px;color:var(--gold)}
+.ring{width:58px;height:58px}
+.stack{position:relative;height:230px;margin:14px 0 6px;touch-action:pan-y}
+.swc{position:absolute;inset:0;background:var(--cream);color:var(--navy);border-radius:20px;display:grid;place-items:center;padding:20px;font-size:clamp(24px,5vw,32px);font-weight:900;line-height:1.15;cursor:grab;user-select:none;box-shadow:0 8px 0 #b9ad96}
+.swc.back{transform:scale(.94) translateY(12px);opacity:.6;box-shadow:none}
+.swc .stamp{position:absolute;top:18px;font-size:22px;padding:4px 12px;border:4px solid;border-radius:10px;opacity:0;transform:rotate(-12deg)}
+.swc .sN{left:18px;color:var(--green)}.swc .sW{right:18px;color:var(--red);transform:rotate(12deg)}
+.swc small{display:block;font-size:14px;font-weight:600;color:#6b7280;margin-top:10px}
+.picks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+.picks button{min-height:64px;font-size:20px;color:#fff}
+#needB{background:#2b7a5b;box-shadow:0 5px 0 #1b4f3b}#wantB{background:var(--red);box-shadow:0 5px 0 #8f1717}
+.fb{min-height:48px;margin-top:12px;font-size:15px;color:#d9dcea}
+.end2 h3{font-size:56px;color:var(--gold);animation:pop .6s both}
+.miss{text-align:left;margin:14px 0;font-size:15px;padding-left:20px}
+.miss li{margin:6px 0}
+</style>
+<div class="view" data-v="need-or-want" hidden>
+<div class="topbar"><div class="wrap"><a class="back" href="#">← Home</a><nav class="tnav"><a href="#life">Life sim</a><a href="#daily">Daily</a><a href="#richer">Richer?</a><a href="#planner">Planner</a><a href="#need-or-want">Need or want?</a></nav></div></div>
+<section id="v-needs">
+  <div class="wrap">
+    <h2>Need or want?</h2>
+    <p class="lead">60 seconds. Swipe right for a want, left for a need, or tap the buttons. Five right in a row doubles your points.</p>
+    <div class="arena">
+      <div id="startV">
+        <p style="font-size:18px;margin-top:4px">Most budgets break on wants that feel like needs. How sharp are you?</p>
+        <button class="btn big" id="startB">Start the clock</button>
+        <p class="small" style="color:var(--sub)" id="bestL"></p>
+      </div>
+      <div id="playV" hidden>
+        <div class="hud"><span>Score <b id="score">0</b></span>
+          <svg class="ring" viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="none" stroke="#f3e2c3" stroke-width="6"/><circle id="ringC" cx="30" cy="30" r="25" fill="none" stroke="#ff8a1f" stroke-width="6" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="0" transform="rotate(-90 30 30)"/><text id="time" x="30" y="36" text-anchor="middle" font-size="17" font-weight="900" fill="#2b1300">60</text></svg>
+          <span>Streak <b id="streak">0</b></span></div>
+        <div class="stack" id="stack"></div>
+        <div class="picks"><button id="needB">← Need</button><button id="wantB">Want →</button></div>
+        <div class="fb" id="fb"></div>
+      </div>
+      <div id="endV" class="end2" hidden>
+        <div class="small" style="color:var(--sub)">Final score</div>
+        <h3 id="fScore">0</h3>
+        <div id="fRank" style="font-weight:900;font-size:20px"></div>
+        <div id="fStats" class="small" style="color:var(--sub)"></div>
+        <ul class="miss" id="misses"></ul>
+        <div class="endbtns"><button class="btn big" id="againB">Play again</button><button class="btn lite big" id="copyB">Copy my score</button></div>
+        <p class="small" style="color:var(--sub)" id="copyMsg"></p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<style>
+footer{background:var(--navy);color:var(--cream);padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer a{color:var(--gold);font-weight:800}
+</style>
+<footer>
+  <div class="wrap">
+    <div><strong>Like this?</strong> More POV money stories on <a href="https://www.youtube.com/@WealthMindsetPOVUS">Wealth Mindset POV</a>. Subscribe so you don't miss the next one.</div>
+    <div class="small" style="color:#ffe1e1">For learning only. Not financial advice.</div>
+  </div>
+</footer>
+
+<style>
+/* Sunny theme */
+:root{--ink:light-dark(#2b1300,#fff3e0);--sun:#ff8a1f;--yel:#ffc83d;--peach:#fff1dc;--sub:#7a4a1c;--line:light-dark(#2b1300,#7a5532);--bg:light-dark(#fff8ec,#1f1206);--card:light-dark(#fff,#2a1a0c);--muted:light-dark(#6b4420,#e8c9a0)}
+.hero{background:var(--sun);color:#2b1300}
+.brand{color:#2b1300}
+.hero p{color:#4a2508}
+.hero h1 span{color:#2b1300;background:#fff;padding:0 12px;border-radius:12px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.25}
+.scene{box-shadow:0 12px 0 #c75f00}
+.tiles{background:var(--yel);color:#2b1300}
+.tiles .sub{color:#5a3a1a}
+.tile{background:#fff;color:#2b1300;box-shadow:0 8px 0 #d99a1f}
+.tile p{color:#5a3a1a}
+.topbar{background:var(--sun);color:#2b1300;border-bottom:0;box-shadow:0 3px 0 #c75f00}
+.back{background:#fff;color:#2b1300}
+.back:hover{background:var(--peach)}
+.tnav a{color:#2b1300}
+.tnav a.on{background:#2b1300;color:#fff}
+#v-richer{background:var(--yel);color:#2b1300}
+.rhead p{color:#4a2508}
+.rbox{background:#fff;color:#2b1300;box-shadow:0 10px 0 #d99a1f}
+.vs{color:var(--sun)}
+.dots i{background:#f3dfc0}.dots i.cur{background:#2b1300}
+.sc b{color:var(--red)}
+.rsrc{color:var(--sub)}
+.pc{background:var(--peach);border-color:var(--peach);color:#2b1300}
+.pc li{border-top-color:#ecd3ad}
+.pc.sel{border-color:var(--sun);box-shadow:0 0 0 4px var(--sun)}
+.guess,.reveal{background:var(--peach)}
+.gval{color:var(--red)}
+.gscale{color:var(--sub)}
+.chips button,.nudge{background:#fff;color:#2b1300;border:2px solid #f0d2a6}
+.ryear{color:#2b1300}
+.pts div{background:#fff}.pts span{color:var(--sub)}.pts b{color:var(--red)}
+.watch{border-color:#2b1300;color:#2b1300}
+.watch:hover{background:#2b1300;color:#fff}
+.floatpts{color:var(--sun);text-shadow:0 3px 0 #a54800}
+.rend h3{color:var(--red)}
+.rmiss a{background:var(--peach);color:#2b1300}.rmiss a:hover{background:#ffe2b8}
+.btn.lite{background:#fff;color:#2b1300;box-shadow:0 5px 0 #e0c79f;border:2px solid #f0d2a6}
+.btn:disabled{background:#f0d9b8;color:#9a6a3a}
+.presets button.on{background:#2b1300;color:#fff;border-color:#2b1300}
+.result{background:#fff;color:#2b1300;border:3px solid #2b1300;box-shadow:0 8px 0 var(--sun)}
+.pbig{color:var(--red)}
+.stats div{background:var(--peach)}.stats span{color:var(--sub)}
+.deadline{background:var(--yel);color:#2b1300}
+#v-needs{background:var(--sun);color:#2b1300}
+#v-needs .lead{color:#4a2508}
+.arena{background:#fff;color:#2b1300;box-shadow:0 10px 0 #c75f00}
+.hud b{color:var(--red)}
+.swc{background:var(--peach);color:#2b1300;box-shadow:0 8px 0 #e8c9a0}
+.fb{color:#5a3a1a}
+.end2 h3{color:var(--red)}
+footer{background:var(--red);color:#fff}
+footer a{color:#fff;text-decoration:underline}
+</style>
+
+<script src="js/app.js"></script>
+<script src="js/share.js"></script>
+<script src="js/daily.js"></script>
+<script src="js/life.js"></script>
+<script src="js/router.js"></script>
+</body>
+</html>
