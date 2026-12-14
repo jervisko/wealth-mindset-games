@@ -553,32 +553,41 @@ input[type=number],input[type=text]{width:100%;min-height:46px;font-size:16px;pa
 .nw-num b{color:#2b1300!important}
 .miss .mh{list-style:none;margin-left:-20px;font-weight:800}
 .picks[hidden],.fb[hidden]{display:none}
+.modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0}
+@media(max-width:480px){.modes{grid-template-columns:minmax(0,1fr)}}
+.modes .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:78px;line-height:1.2}
+.modes .btn small{font-size:13px;font-weight:600;opacity:.9;margin-top:4px}
+#speedB{background:#2b1300;box-shadow:0 5px 0 #000}
+.nw-ctx.short{font-size:18px;font-weight:700}
+.flash{min-height:28px;margin-top:10px;font-size:17px}.flash .g{color:#2b7a5b}.flash .r{color:var(--red)}
+#nwNum.hot{color:var(--red)!important;animation:pop .5s infinite alternate}
 </style>
 <div class="view" data-v="need-or-want" hidden>
 <div class="topbar"><div class="wrap"><a class="back" href="#">← Home</a><nav class="tnav"><a href="#life">Life sim</a><a href="#daily">Daily</a><a href="#richer">Richer?</a><a href="#planner">Planner</a><a href="#need-or-want">Need or want?</a></nav></div></div>
 <section id="v-needs">
   <div class="wrap">
     <h2>Need or want?</h2>
-    <p class="lead">Every purchase comes with a real situation. Swipe left for need, right for want, or tap the buttons. Ten cards, no clock: read, decide, and learn why.</p>
+    <p class="lead">Every purchase comes with a real situation. Swipe left for need, right for want, or tap the buttons. Learn mode explains every card. Speed mode gives you 60 seconds: +10 for each right answer, double points on a 5-card streak, and −5 for a wrong guess.</p>
     <div class="arena">
       <div id="startV">
         <p style="font-size:18px;margin-top:4px">The same purchase can be a need for one person and a want for another. Can you tell the difference?</p>
-        <button class="btn big" id="startB">Deal the cards</button>
+        <div class="modes"><button class="btn big" id="startB">Learn mode<small>10 cards · explanations</small></button><button class="btn big" id="speedB">Speed mode<small>60 seconds · beat your score</small></button></div>
         <p class="small" style="color:var(--sub)" id="bestL"></p>
       </div>
       <div id="playV" hidden>
-        <div class="hud"><span>Right <b id="score">0</b></span><span class="nw-num">Card <b id="nwNum">1/10</b></span><span>Streak <b id="streak">0</b></span></div>
+        <div class="hud"><span><span id="nwRightL">Right</span> <b id="score">0</b></span><span class="nw-num"><span id="nwMidL">Card</span> <b id="nwNum">1/10</b></span><span>Streak <b id="streak">0</b></span></div>
         <div class="stack" id="stack"></div>
         <div class="picks" id="picks"><button id="needB">← Need</button><button id="wantB">Want →</button></div>
+        <div class="flash" id="flash" aria-live="polite"></div>
         <div class="fb" id="fb" hidden></div>
       </div>
       <div id="endV" class="end2" hidden>
-        <div class="small" style="color:var(--sub)">You got</div>
+        <div class="small" style="color:var(--sub)" id="fLead">You got</div>
         <h3 id="fScore">0</h3>
         <div id="fRank" style="font-weight:900;font-size:20px"></div>
         <div id="fStats" class="small" style="color:var(--sub)"></div>
         <ul class="miss" id="misses"></ul>
-        <div class="endbtns"><button class="btn big" id="againB">Play again</button><button class="btn lite big" id="copyB">Share my score</button></div>
+        <div class="endbtns"><button class="btn big" id="againB">Play again</button><button class="btn lite big" id="copyB">Share my score</button><button class="btn lite big" id="switchB">Try Speed mode</button></div>
         <p class="small" style="color:var(--sub)" id="copyMsg"></p>
       </div>
     </div>
