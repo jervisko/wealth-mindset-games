@@ -11,6 +11,36 @@ function today(){
   const num=dayNum(),rng=mulberry32(num*7919+12345);
   return{num,key:dkey(),rng,pick(n,c){const idx=[...Array(n).keys()];for(let j=n-1;j>0;j--){const x=Math.floor(rng()*(j+1));[idx[j],idx[x]]=[idx[x],idx[j]]}return idx.slice(0,c)}};
 }
+const GRADE={best:{pts:100,g:'ok',label:'Best move'},good:{pts:60,g:'mid',label:'Good'},risky:{pts:20,g:'bad',label:'Risky'},bad:{pts:0,g:'bad',label:'Bad move'}};
+const QS=window.WM_DAILY_Q||[];
+const ORDER=(()=>{const r=mulberry32(20261213),idx=[...QS.keys()];for(let j=idx.length-1;j>0;j--){const x=Math.floor(r()*(j+1));[idx[j],idx[x]]=[idx[x],idx[j]]}return idx})();
+function todaysQs(){const n=dayNum(),r=mulberry32(n*104729+7),L=ORDER.length;
+  return [0,1,2].map(k=>{const q=QS[ORDER[((n-1)*3+k)%L]],o=q.o.map((x,j)=>({t:x[0],g:x[1],y:x[2],j}));for(let j=o.length-1;j>0;j--){const x=Math.floor(r()*(j+1));[o[j],o[x]]=[o[x],o[j]]}return{s:q.s,o}})}
+let play=null;
+function startPlay(){
+  play={qs:todaysQs(),i:0,score:0,res:[]};WM.track.event('daily-start','Daily challenge started');showQ();
+}
+function showQ(){
+  const box=$('dailyBox'),q=play.qs[play.i];
+  box.innerHTML=`<div class="dnum">Daily challenge #${dayNum()} · Question ${play.i+1} of 3</div>
+    <div class="dgrid sm">${[0,1,2].map(k=>`<i class="${play.res[k]||(k===play.i?'cur':'')}"></i>`).join('')}</div>
+    <p class="dq">${q.s}</p>
+    <div class="dopts">${q.o.map((o,j)=>`<button class="dopt" data-j="${j}"><span>${o.t}</span></button>`).join('')}</div>
+    <div id="dAfter"></div>`;
+  box.querySelectorAll('.dopt').forEach(b=>b.addEventListener('click',()=>answer(+b.dataset.j)));
+  box.scrollIntoView({behavior:WM.reduce?'auto':'smooth',block:'start'});
+}
+function answer(j){
+  const q=play.qs[play.i];if(q.done)return;q.done=true;
+  const pick=q.o[j],G=GRADE[pick.g];play.score+=G.pts;play.res.push(G.g);
+  $('dailyBox').querySelectorAll('.dopt').forEach((b,k)=>{const o=q.o[k];b.disabled=true;b.classList.add('g-'+o.g);if(k===j)b.classList.add('picked');
+    b.innerHTML=`<span>${o.t}</span><em>${GRADE[o.g].label}${k===j?' · your pick':''}</em><small>${o.y}</small>`});
+  const best=q.o.find(o=>o.g==='best');
+  $('dAfter').innerHTML=`<div class="dres g-${pick.g}"><b>${pick.g==='best'?'Best move!':pick.g==='good'?'Good choice.':pick.g==='risky'?'Risky.':'Ouch, bad move.'}</b> +${G.pts} points${pick.g!=='best'?`<br>The best move: <strong>${best.t}</strong>`:''}</div>
+    <button class="btn big" id="dNext">${play.i<2?'Next question':'See my result'}</button>`;
+  $('dNext').addEventListener('click',()=>{play.i++;if(play.i<3)showQ();else{const r=play;play=null;WM.track.event('daily-finish','Daily challenge finished');finish({score:r.score,tot:300,res:r.res})}});
+  $('dNext').focus({preventScroll:true});
+}
 function load(){const d=st.get(KEY);return d&&d.hist?d:{hist:{},streak:0,max:0,last:null}}
 function yesterday(){const d=new Date();d.setDate(d.getDate()-1);return dkey(d)}
 function liveStreak(d){return d.last===dkey()||d.last===yesterday()?d.streak:0}
@@ -37,6 +67,7 @@ function stats(d){const v=Object.values(d.hist);const avg=v.length?Math.round(v.
   return `<div class="dstats"><div><b>${v.length}</b><span>Played</span></div><div><b>${liveStreak(d)}</b><span>Streak</span></div><div><b>${d.max||0}</b><span>Best streak</span></div><div><b>${avg.toLocaleString('en-US')}</b><span>Average</span></div></div>`}
 
 function render(){
+  if(play)return;
   const d=load(),k=dkey(),h=d.hist[k],num=dayNum(),sk=liveStreak(d);
   const box=$('dailyBox');
   if(h){
@@ -52,11 +83,11 @@ function render(){
   }else{
     box.innerHTML=`<div class="dnum">Daily challenge #${num}</div>
       <div class="dgrid"><i></i><i></i><i></i></div>
-      <h3 class="dh">Three rounds. Same numbers for everyone today. One shot.</h3>
+      <h3 class="dh">Three real-life money decisions. Same ones for everyone today. One shot.</h3>
       <p class="dsub">${sk>0?`🔥 You're on a ${sk}-day streak. Play today to keep it alive.`:'Play every day to build a streak.'}</p>
       <button class="btn big" id="dPlay">Play today's challenge</button>
       ${Object.keys(d.hist).length?stats(d):''}`;
-    $('dPlay').addEventListener('click',()=>{location.hash='richer';WM.startRicher('daily')});
+    $('dPlay').addEventListener('click',startPlay);
   }
   banner();
 }

@@ -241,18 +241,20 @@ $('presets').innerHTML=presets.map((p,j)=>`<button data-i="${j}">${p.l}</button>
 function fill(p,j){$('gName').value=p.name;$('gAmt').value=p.amt;$('gNow').value=p.now;$('gMo').value=p.mo;$('gApr').value=p.apr;$('gBy').value=p.by;mark(j);calc()}
 function mark(j){document.querySelectorAll('#presets button').forEach((b,x)=>b.classList.toggle('on',x===j))}
 $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)fill(presets[+b.dataset.i],+b.dataset.i)});
-let series=[],goal=0,dlM=12;
+let series=[],series2=[],goal=0,dlM=12;
+const dur=n=>{const y=Math.floor(n/12),mm=n%12;return (y?y+(y>1?' years':' year'):'')+(y&&mm?' ':'')+(mm?mm+(mm>1?' months':' month'):'')||'0 months'};
 function chart(){
   const svg=$('pChart'),W0=svg.clientWidth||500,H0=220,pl=8,pr=60,pt=14,pb=24;
-  const n=Math.max(series.length-1,dlM,1),max=Math.max(goal,series[series.length-1]||0)*1.12||1;
+  const n=Math.max(series.length-1,series2.length-1,dlM,1),max=Math.max(goal,series[series.length-1]||0)*1.12||1;
   const X=j=>pl+(W0-pl-pr)*j/n,Y=v=>H0-pb-(H0-pt-pb)*v/max;
   svg.setAttribute('viewBox',`0 0 ${W0} ${H0}`);
   const pts=series.map((v,j)=>`${X(j).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
   const area=series.length>1?`<polygon points="${X(0)},${Y(0)} ${pts} ${X(series.length-1)},${Y(0)}" fill="#2bb673" opacity=".25"/><polyline points="${pts}" fill="none" stroke="#2bb673" stroke-width="3.5" stroke-linejoin="round"/>`:'';
+  const pts2=series2.length>1&&series2.length!==series.length?series2.map((v,j)=>`${X(j).toFixed(1)},${Y(v).toFixed(1)}`).join(' '):'';
   const last=series.length-1;
   svg.innerHTML=`<line x1="${pl}" x2="${W0-pr}" y1="${Y(goal)}" y2="${Y(goal)}" stroke="#e07800" stroke-width="2" stroke-dasharray="6 5"/><text x="${W0-pr+6}" y="${Y(goal)+4}" font-size="12" font-weight="700" fill="#e07800">Goal</text>
    ${dlM<=n?`<line x1="${X(dlM)}" x2="${X(dlM)}" y1="${pt}" y2="${H0-pb}" stroke="#d62828" stroke-width="2"/><text x="${X(dlM)}" y="${pt-2}" font-size="11" font-weight="700" fill="#d62828" text-anchor="middle">Deadline</text>`:''}
-   ${area}<circle cx="${X(last)}" cy="${Y(series[last]||0)}" r="7" fill="#f7f0e4" stroke="#2bb673" stroke-width="3"/>
+   ${area}${pts2?`<polyline points="${pts2}" fill="none" stroke="#2b1300" stroke-width="2.5" stroke-dasharray="5 5"/><circle cx="${X(series2.length-1)}" cy="${Y(series2[series2.length-1])}" r="5" fill="#2b1300"/>`:''}<circle cx="${X(last)}" cy="${Y(series[last]||0)}" r="7" fill="#f7f0e4" stroke="#2bb673" stroke-width="3"/>
    <line x1="${pl}" x2="${W0-pr}" y1="${H0-pb}" y2="${H0-pb}" stroke="#e2c497"/><text x="${pl}" y="${H0-6}" font-size="11" fill="#9a6a3a">Now</text><text x="${W0-pr}" y="${H0-6}" font-size="11" fill="#9a6a3a" text-anchor="end">${n} mo</text>`;
 }
 new ResizeObserver(chart).observe($('pChart'));
@@ -273,85 +275,19 @@ function calc(){
   $('sIn').textContent=usd(B0+put);$('sInt').textContent=usd(interest);$('sEnd').textContent=usd(b);
   const g=Math.pow(1+r,T);let need=r===0?(G-B0)/T:(G-B0*g)*r/(g-1);need=Math.max(0,need);
   $('dl').innerHTML=need<=0?`You'll reach it in ${T} months without adding anything.`:`To finish in <strong>${T} months</strong>, deposit <b>${usd(Math.ceil(need))}</b> a month`+(d>0?` (${need>d?usd(Math.ceil(need-d))+' more':usd(Math.floor(d-need))+' less'} than now).`:'.');
+  /* what-if: extra monthly savings */
+  const ex=Math.max(0,+$('wiX').value||0);$('wiXv').textContent=usd(ex);
+  let b2=B0,n2=0;series2=[B0];while(b2<G&&n2<600){b2=b2*(1+r)+d+ex;n2++;series2.push(b2)}
+  const ok2=b2>=G;
+  if(!reached&&ok2){$('wiOut').innerHTML=`<div><span>Current plan</span><b>Out of reach</b></div><div><span>With ${usd(ex)} more</span><b>${dur(n2)}</b></div><p class="wi-msg">That extra ${usd(ex)} a month makes your goal reachable.</p>`}
+  else if(!reached){$('wiOut').innerHTML=`<p class="wi-msg">Try a bigger extra amount to make the goal reachable.</p>`}
+  else{const saved=n-n2;$('wiOut').innerHTML=`<div><span>Current plan</span><b>${dur(n)}</b></div><div><span>With ${usd(ex)} more</span><b>${dur(n2)}</b></div><p class="wi-msg">${ex===0?'Slide to see how much faster extra savings gets you there.':saved>0?`Reach your goal <strong>${dur(saved)} earlier</strong>.`:'Less than a month faster. Try a bigger amount.'}</p>`}
   chart();
 }
+$('wiX').addEventListener('input',()=>{calc();WM.track.event('planner-whatif','Savings planner what-if used',{once:true})});
 fields.forEach(f=>$(f).addEventListener('input',()=>{mark(-1);calc();WM.track.event('planner-used','Savings planner edited',{once:true})}));
 const saved=st.get('fpov-plan');
 if(Array.isArray(saved)&&saved.length===fields.length){fields.forEach((f,j)=>$(f).value=saved[j]);calc()}else fill(presets[0],0);
-
-/* ---------- Need or want ---------- */
-const items=[
-  ['Rent or mortgage','N','A roof over your head is a core need.'],['Netflix subscription','W','Entertainment is nice, not essential.'],
-  ['Electricity bill','N','Basic utilities keep a home livable.'],['Daily coffee shop latte','W','Coffee at home covers the need.'],
-  ['Groceries for the week','N','Food is a basic need.'],['Latest iPhone upgrade','W','A working phone is a need. The newest model is a want.'],
-  ['Car insurance','N','Legally required if you drive.'],['Concert tickets','W','Fun, but optional.'],
-  ['Health insurance premium','N','One medical bill can wipe out savings.'],['DoorDash dinner','W','Convenience costs extra; groceries are the need.'],
-  ['Minimum loan payment','N','Missing it hurts your credit and adds fees.'],['Designer sneakers','W','Shoes are a need. Designer labels are not.'],
-  ['Prescription medicine','N','Health comes first.'],['Gym with a smoothie bar','W','You can work out for free or cheaply.'],
-  ['Water bill','N','A basic utility.'],['Weekend trip to Vegas','W','Travel is a want.'],
-  ['Bus pass to get to work','N','Getting to work protects your income.'],['Second streaming service','W','One is already a want. Two is a pattern.'],
-  ['Childcare so you can work','N','It protects your income.'],['Video game skins','W','Purely cosmetic.'],
-  ['Basic phone plan','N','Most jobs and banks need you reachable.'],['Brand-new car (old one runs fine)','W','Reliable transportation is the need, not new.'],
-  ['Emergency fund deposit','N','Paying yourself first protects everything else.'],['Premium cable package','W','Entertainment upgrade.'],
-  ['Work boots for your job','N','Required to earn your income.'],['Impulse buy at checkout','W','Placed there so you buy without thinking.'],
-  ['Home internet (remote job)','N','Your income depends on it.'],['Bottle service at the club','W','A big want.'],
-  ['Renters insurance','N','Cheap protection for everything you own.'],['Upgrading to first class','W','The seat goes to the same place.'],
-  ['Heating in winter','N','Basic safety.'],['New outfit for one party','W','A want, especially if worn once.']
-];
-let deck=[],cardEl=null,curI=null,nscore=0,streak=0,bstreak=0,right=0,total=0,nmiss=[],tLeft=60,tick=null,lock=false,playing=false;
-const bestKey='fpov-best';
-function showBest(){const b=+st.get(bestKey)||0;$('bestL').textContent=b?`Your best: ${b}`:''}
-showBest();
-const shuffle=a=>{for(let j=a.length-1;j>0;j--){const x=Math.floor(Math.random()*(j+1));[a[j],a[x]]=[a[x],a[j]]}return a};
-function mk(it,back){const d=document.createElement('div');d.className='swc'+(back?' back':'');d.innerHTML=`<span class="stamp sN">NEED</span><span class="stamp sW">WANT</span><div>${it[0]}</div>`;return d}
-function next(){
-  if(deck.length<2)deck=deck.concat(shuffle(items.slice()));
-  curI=deck.pop();const s=$('stack');s.innerHTML='';
-  s.appendChild(mk(deck[deck.length-1],true));cardEl=mk(curI,false);s.appendChild(cardEl);lock=false;bindDrag(cardEl);
-}
-function bindDrag(el){
-  let sx=null,dx=0;
-  el.addEventListener('pointerdown',e=>{if(lock)return;sx=e.clientX;dx=0;el.setPointerCapture(e.pointerId);el.style.transition='none';el.style.cursor='grabbing'});
-  el.addEventListener('pointermove',e=>{if(sx==null)return;dx=e.clientX-sx;el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;
-    el.querySelector('.sN').style.opacity=Math.max(0,-dx/90);el.querySelector('.sW').style.opacity=Math.max(0,dx/90)});
-  const up=()=>{if(sx==null)return;sx=null;el.style.cursor='grab';el.style.transition='transform .25s';
-    if(dx<-80)pick2('N');else if(dx>80)pick2('W');else{el.style.transform='';el.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0)}};
-  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
-}
-function start2(){
-  WM.track.event('needs-start','Need or want? started');
-  nscore=0;streak=0;bstreak=0;right=0;total=0;nmiss=[];tLeft=60;playing=true;deck=shuffle(items.slice());
-  $('startV').hidden=true;$('endV').hidden=true;$('playV').hidden=false;
-  $('score').textContent=0;$('streak').textContent=0;$('time').textContent=60;$('ringC').style.strokeDashoffset=0;$('fb').textContent='';
-  next();clearInterval(tick);
-  tick=setInterval(()=>{tLeft--;$('time').textContent=tLeft;$('ringC').style.strokeDashoffset=157*(1-tLeft/60);$('ringC').setAttribute('stroke',tLeft<=10?'#d62828':'#ff8a1f');if(tLeft<=0)end2()},1000);
-}
-function pick2(a){
-  if(!playing||lock||!curI)return;lock=true;total++;
-  const ok=a===curI[1],el=cardEl;
-  el.style.transition='transform .3s ease-in, opacity .3s';el.querySelector(a==='N'?'.sN':'.sW').style.opacity=1;
-  el.style.transform=`translateX(${a==='N'?-420:420}px) rotate(${a==='N'?-24:24}deg)`;el.style.opacity=0;
-  if(ok){streak++;right++;bstreak=Math.max(bstreak,streak);nscore+=streak>=5?20:10;$('fb').textContent=(streak>=5?'Double points! ':'Correct. ')+curI[2];if(streak===5)confetti(50)}
-  else{streak=0;nmiss.push(curI);$('fb').textContent=`It's a ${curI[1]==='N'?'need':'want'}. ${curI[2]}`;$('stack').animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:260})}
-  $('score').textContent=nscore;$('streak').textContent=streak;
-  setTimeout(()=>{if(playing)next()},ok?300:800);
-}
-function rank2(s){return s>=300?'Budget boss':s>=200?'Money-smart':s>=120?'Getting there':'Your wallet needs a talk'}
-function end2(){
-  clearInterval(tick);playing=false;$('playV').hidden=true;$('endV').hidden=false;
-  $('fScore').textContent=nscore;$('fRank').textContent=rank2(nscore);
-  const acc=total?Math.round(right/total*100):0;$('fStats').textContent=`${right} of ${total} right (${acc}%) · best streak ${bstreak}`;
-  const prev=+st.get(bestKey)||0;if(nscore>prev){st.set(bestKey,nscore);$('fStats').textContent+=' · new personal best!';if(prev)confetti(160)}
-  const uq=[...new Map(nmiss.map(x=>[x[0],x])).values()].slice(0,5);
-  $('misses').innerHTML=uq.length?'<li style="list-style:none;margin-left:-20px;font-weight:700">Worth a second look:</li>'+uq.map(x=>`<li><strong>${x[0]}</strong>: ${x[1]==='N'?'need':'want'}. ${x[2]}</li>`).join(''):'<li style="list-style:none;margin-left:-20px">No misses. Flawless.</li>';
-  $('copyMsg').textContent='';showBest();
-}
-$('startB').addEventListener('click',start2);
-window.__stopNeeds=()=>{clearInterval(tick);playing=false;$('playV').hidden=true;$('endV').hidden=true;$('startV').hidden=false;$('fb').textContent=''};$('againB').addEventListener('click',start2);
-$('needB').addEventListener('click',()=>pick2('N'));$('wantB').addEventListener('click',()=>pick2('W'));
-document.addEventListener('keydown',e=>{if(!playing)return;if(e.key==='ArrowLeft'){e.preventDefault();pick2('N')}if(e.key==='ArrowRight'){e.preventDefault();pick2('W')}});
-$('copyB').addEventListener('click',()=>{const t=`I scored ${nscore} on Need or Want? (${rank2(nscore)}) from Wealth Mindset POV. Can you beat me?`;
-  navigator.clipboard.writeText(t).then(()=>$('copyMsg').textContent='Copied. Paste it in the comments!',()=>$('copyMsg').textContent=t)});
 
 window.WM=Object.assign(window.WM||{},{$,usd,short,st,reduce,av,P,confetti,fvS,startRicher:start});
 }

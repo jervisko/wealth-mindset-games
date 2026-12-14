@@ -333,11 +333,26 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .dstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
 .dstats div{background:var(--peach);border-radius:12px;padding:10px 4px}
 .dstats b{display:block;font-size:22px}.dstats span{font-size:12px;color:#7a4a1c}
+.dgrid.sm i{width:34px;height:34px;border-radius:9px}.dgrid.sm{margin:10px 0 6px}.dgrid i.cur{background:#2b1300}
+.dq{font-size:clamp(18px,4vw,21px);font-weight:700;line-height:1.4;text-align:left;margin:12px 0 14px}
+.dopts{display:grid;gap:10px;text-align:left}
+.dopt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;background:var(--peach);color:#2b1300;border:3px solid #f0d2a6;border-radius:14px;padding:12px 14px;font-weight:700;font-size:16px;line-height:1.3;min-height:56px}
+.dopt:hover:not(:disabled){border-color:var(--sun)}
+.dopt:disabled{cursor:default}
+.dopt em{font-style:normal;font-size:13px;font-weight:800;margin-top:4px}
+.dopt small{font-weight:500;font-size:14px;color:#4a2508}
+.dopt.g-best{border-color:#2bb673;background:#e4f7ee}.dopt.g-best em{color:#2b7a5b}
+.dopt.g-good{border-color:#f2b134;background:#fff6dc}.dopt.g-good em{color:#9a6a00}
+.dopt.g-risky,.dopt.g-bad{border-color:#f3b4b4;background:#fdeeee}.dopt.g-risky em,.dopt.g-bad em{color:var(--red)}
+.dopt.picked{box-shadow:0 0 0 3px #2b1300}
+.dres{margin:14px 0 12px;border-radius:14px;padding:12px 14px;text-align:left;font-size:16px;animation:pop .35s both}
+.dres.g-best{background:#2bb673;color:#fff}.dres.g-good{background:#f2b134;color:#2b1300}.dres.g-risky,.dres.g-bad{background:var(--red);color:#fff}
+.dres strong{font-weight:800}
 .dmore{margin-top:16px;color:#5a3a1a}.dmore a{color:#2b1300;font-weight:800}
 </style>
 <section id="v-daily"><div class="wrap">
   <h2 style="font-size:clamp(30px,5.5vw,44px);margin-bottom:6px">Daily challenge</h2>
-  <p style="margin:0 0 18px;color:#4a2508;max-width:58ch">A new challenge every day at midnight. Everyone gets the same three rounds. Keep your streak alive.</p>
+  <p style="margin:0 0 18px;color:#4a2508;max-width:58ch">A new challenge every day at midnight. Three real-life money decisions, four choices each, and the same questions for everyone. Keep your streak alive.</p>
   <div class="dbox" id="dailyBox"></div>
 </div></section>
 </div>
@@ -447,6 +462,13 @@ input[type=number],input[type=text]{width:100%;min-height:46px;font-size:16px;pa
 #pChart{display:block;width:100%;height:220px}
 .deadline{margin-top:14px;background:var(--cream);color:var(--navy);border-radius:14px;padding:14px}
 .deadline b{font-size:22px;color:var(--red)}
+.whatif{margin-top:14px;background:var(--peach);color:#2b1300;border-radius:14px;padding:14px}
+.whatif label{display:block;font-size:15px}.whatif label span{font-weight:900;color:var(--red)}
+.whatif input{width:100%;accent-color:var(--red);height:40px}
+.wi-out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.wi-out div{background:#fff;border-radius:12px;padding:8px 10px}.wi-out span{display:block;font-size:12px;color:#7a4a1c}.wi-out b{font-size:18px}
+.wi-msg{grid-column:1/-1;margin:6px 0 0;font-size:16px}.wi-msg strong{color:#2b7a5b}
+.wi-note{margin:8px 0 0;font-size:12px;color:#7a4a1c}
 @media(max-width:480px){.stats{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="view" data-v="planner" hidden>
@@ -483,6 +505,12 @@ input[type=number],input[type=text]{width:100%;min-height:46px;font-size:16px;pa
           <div><span>Final balance</span><b id="sEnd"></b></div>
         </div>
         <div class="deadline" id="dl"></div>
+        <div class="whatif">
+          <label for="wiX"><b>What if I saved more?</b> Extra each month: <span id="wiXv">$100</span></label>
+          <input type="range" id="wiX" min="0" max="1000" step="25" value="100">
+          <div class="wi-out" id="wiOut"></div>
+          <p class="wi-note">Uses the same interest rate as your plan. The dashed line on the chart shows the faster path.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -509,34 +537,48 @@ input[type=number],input[type=text]{width:100%;min-height:46px;font-size:16px;pa
 .end2 h3{font-size:56px;color:var(--gold);animation:pop .6s both}
 .miss{text-align:left;margin:14px 0;font-size:15px;padding-left:20px}
 .miss li{margin:6px 0}
+.stack{height:auto;min-height:260px}
+.swc{position:relative;inset:auto;min-height:260px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:16px;font-weight:500;cursor:grab}
+.swc.back{position:absolute;inset:0;min-height:0}
+.nw-in{padding:30px 6px 6px}
+.nw-item{font-size:clamp(22px,5vw,28px);font-weight:900;line-height:1.15}
+.nw-price{font-size:clamp(30px,7vw,40px);font-weight:900;color:var(--red);margin:4px 0 8px}
+.nw-price small{font-size:16px;color:#7a4a1c;font-weight:700}
+.nw-ctx{margin:0;font-size:16px;line-height:1.45;color:#4a2508}
+.swc.ok{box-shadow:0 0 0 5px #2bb673}.swc.no{box-shadow:0 0 0 5px var(--red)}
+.fb{margin-top:14px;background:var(--peach);border-radius:16px;padding:14px;text-align:left;animation:pop .35s both}
+.fb b{font-size:18px}.fb b.g{color:#2b7a5b}.fb b.r{color:var(--red)}
+.fb p{margin:6px 0 12px;color:#2b1300}
+.fb .btn{width:100%}
+.nw-num b{color:#2b1300!important}
+.miss .mh{list-style:none;margin-left:-20px;font-weight:800}
+.picks[hidden],.fb[hidden]{display:none}
 </style>
 <div class="view" data-v="need-or-want" hidden>
 <div class="topbar"><div class="wrap"><a class="back" href="#">← Home</a><nav class="tnav"><a href="#life">Life sim</a><a href="#daily">Daily</a><a href="#richer">Richer?</a><a href="#planner">Planner</a><a href="#need-or-want">Need or want?</a></nav></div></div>
 <section id="v-needs">
   <div class="wrap">
     <h2>Need or want?</h2>
-    <p class="lead">60 seconds. Swipe right for a want, left for a need, or tap the buttons. Five right in a row doubles your points.</p>
+    <p class="lead">Every purchase comes with a real situation. Swipe left for need, right for want, or tap the buttons. Ten cards, no clock: read, decide, and learn why.</p>
     <div class="arena">
       <div id="startV">
-        <p style="font-size:18px;margin-top:4px">Most budgets break on wants that feel like needs. How sharp are you?</p>
-        <button class="btn big" id="startB">Start the clock</button>
+        <p style="font-size:18px;margin-top:4px">The same purchase can be a need for one person and a want for another. Can you tell the difference?</p>
+        <button class="btn big" id="startB">Deal the cards</button>
         <p class="small" style="color:var(--sub)" id="bestL"></p>
       </div>
       <div id="playV" hidden>
-        <div class="hud"><span>Score <b id="score">0</b></span>
-          <svg class="ring" viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="none" stroke="#f3e2c3" stroke-width="6"/><circle id="ringC" cx="30" cy="30" r="25" fill="none" stroke="#ff8a1f" stroke-width="6" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="0" transform="rotate(-90 30 30)"/><text id="time" x="30" y="36" text-anchor="middle" font-size="17" font-weight="900" fill="#2b1300">60</text></svg>
-          <span>Streak <b id="streak">0</b></span></div>
+        <div class="hud"><span>Right <b id="score">0</b></span><span class="nw-num">Card <b id="nwNum">1/10</b></span><span>Streak <b id="streak">0</b></span></div>
         <div class="stack" id="stack"></div>
-        <div class="picks"><button id="needB">← Need</button><button id="wantB">Want →</button></div>
-        <div class="fb" id="fb"></div>
+        <div class="picks" id="picks"><button id="needB">← Need</button><button id="wantB">Want →</button></div>
+        <div class="fb" id="fb" hidden></div>
       </div>
       <div id="endV" class="end2" hidden>
-        <div class="small" style="color:var(--sub)">Final score</div>
+        <div class="small" style="color:var(--sub)">You got</div>
         <h3 id="fScore">0</h3>
         <div id="fRank" style="font-weight:900;font-size:20px"></div>
         <div id="fStats" class="small" style="color:var(--sub)"></div>
         <ul class="miss" id="misses"></ul>
-        <div class="endbtns"><button class="btn big" id="againB">Play again</button><button class="btn lite big" id="copyB">Copy my score</button></div>
+        <div class="endbtns"><button class="btn big" id="againB">Play again</button><button class="btn lite big" id="copyB">Share my score</button></div>
         <p class="small" style="color:var(--sub)" id="copyMsg"></p>
       </div>
     </div>
@@ -615,8 +657,10 @@ footer a{color:#fff;text-decoration:underline}
 <script src="js/app.js"></script>
 <script src="js/analytics.js"></script>
 <script src="js/share.js"></script>
+<script src="js/daily-q.js"></script>
 <script src="js/daily.js"></script>
 <script src="js/life.js"></script>
+<script src="js/needs.js"></script>
 <script src="js/videos.js"></script>
 <script src="js/router.js"></script>
 </body>

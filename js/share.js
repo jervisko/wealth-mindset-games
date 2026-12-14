@@ -36,8 +36,8 @@ async function draw(o){
   c.fillStyle='#2b1300';fit(c,o.title,W-220,64,900);c.fillText(o.title,W/2,226);
   let y=260;
   if(o.av){const img=await svgImg(av(o.av,o.mood||'happy'));if(img){c.drawImage(img,W/2-130,y,260,260)}y+=270}
-  if(o.grid&&o.grid.length){const s=130,g=24,tw=o.grid.length*s+(o.grid.length-1)*g;let x=(W-tw)/2;
-    for(const r of o.grid){c.fillStyle=COL[r]||'#ddd';rr(c,x,y+10,s,s,24);c.fill();x+=s+g}y+=s+40}
+  if(o.grid&&o.grid.length){const n=o.grid.length,g=n>6?14:24,s=Math.min(130,Math.floor((W-240-(n-1)*g)/n)),tw=n*s+(n-1)*g;let x=(W-tw)/2;
+    for(const r of o.grid){c.fillStyle=COL[r]||'#ddd';rr(c,x,y+10,s,s,Math.round(s/5));c.fill();x+=s+g}y+=s+40}
   c.fillStyle='#d62828';fit(c,o.big,W-220,150,900);c.fillText(o.big,W/2,y+130);y+=160;
   if(o.sub){c.fillStyle='#7a4a1c';c.font='600 40px Poppins, Arial, sans-serif';c.fillText(o.sub,W/2,y+30);y+=60}
   if(o.tag){c.font='800 42px Poppins, Arial, sans-serif';const tw=c.measureText(o.tag).width+70;c.fillStyle='#2b1300';rr(c,(W-tw)/2,y+10,tw,76,38);c.fill();c.fillStyle='#fff';c.fillText(o.tag,W/2,y+62);y+=110}
