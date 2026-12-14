@@ -1,9 +1,7 @@
 /* ---------- Share cards ---------- */
 {
 const {$,av}=WM;
-const ART='https://claude.ai/artifact/N724jqCvV1TViHNn8mWK3z';
-const local=location.protocol==='file:'||/claude|anthropic|usercontent|localhost/.test(location.hostname);
-const SITE=local?ART:location.origin+location.pathname.replace(/index\.html$/,'');
+const SITE='https://wealthmindsetpov.com/';
 const COL={ok:'#2bb673',mid:'#f2b134',bad:'#d62828'};
 const EMO={ok:'🟩',mid:'🟨',bad:'🟥'};
 
