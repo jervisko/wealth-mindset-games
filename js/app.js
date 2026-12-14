@@ -150,7 +150,7 @@ function start(m){
   mode=m==='daily'?'daily':'normal';
   if(mode==='daily'){const d=WM.daily.today();dnum=d.num;const idx=d.pick(gens.length,3);R=d.rng;order=idx.map(j=>{const o=gens[j]();return()=>o});R=Math.random;}
   else order=gens.slice().sort(()=>Math.random()-.5);
-  TOT=order.length*MAX;$('rHeadT').textContent=mode==='daily'?`Daily challenge #${dnum}`:'Who ends up richer?';
+  TOT=order.length*MAX;WM.track.event(mode==='daily'?'daily-start':'richer-start',mode==='daily'?'Daily challenge started':'Who ends up richer? started');$('rHeadT').textContent=mode==='daily'?`Daily challenge #${dnum}`:'Who ends up richer?';
   $('rHeadP').textContent=mode==='daily'?'Three rounds. Same numbers for everyone today. One shot.':'Pick the winner for 100 points. Guess how much richer they end up for up to 400 more. New numbers every game.';
   i=0;score=0;missed=[];res=[];$('rStartV').hidden=true;$('rEndV').hidden=true;$('rPlayV').hidden=false;show();}
 $('duo').addEventListener('click',e=>{
@@ -215,6 +215,7 @@ $('lockB').addEventListener('click',()=>{
 });
 function rank(s){const p=s/TOT;return p>=.85?'Wealth mindset unlocked':p>=.65?'Thinks like a millionaire':p>=.45?'On the right track':'Time to binge the channel'}
 function end(){
+  WM.track.event(mode==='daily'?'daily-finish':'richer-finish',mode==='daily'?'Daily challenge finished':'Who ends up richer? finished');
   if(mode==='daily'){const r=res.slice();$('rPlayV').hidden=true;$('rStartV').hidden=false;mode='normal';$('rHeadT').textContent='Who ends up richer?';WM.daily.finish({score,tot:TOT,res:r});location.hash='daily';return}
   $('rPlayV').hidden=true;$('rEndV').hidden=false;
   $('rFinal').textContent=score.toLocaleString('en-US');$('rOutOf').textContent=`out of ${TOT.toLocaleString('en-US')}`;$('rRank').textContent=rank(score);
@@ -274,7 +275,7 @@ function calc(){
   $('dl').innerHTML=need<=0?`You'll reach it in ${T} months without adding anything.`:`To finish in <strong>${T} months</strong>, deposit <b>${usd(Math.ceil(need))}</b> a month`+(d>0?` (${need>d?usd(Math.ceil(need-d))+' more':usd(Math.floor(d-need))+' less'} than now).`:'.');
   chart();
 }
-fields.forEach(f=>$(f).addEventListener('input',()=>{mark(-1);calc()}));
+fields.forEach(f=>$(f).addEventListener('input',()=>{mark(-1);calc();WM.track.event('planner-used','Savings planner edited',{once:true})}));
 const saved=st.get('fpov-plan');
 if(Array.isArray(saved)&&saved.length===fields.length){fields.forEach((f,j)=>$(f).value=saved[j]);calc()}else fill(presets[0],0);
 
@@ -318,6 +319,7 @@ function bindDrag(el){
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
 }
 function start2(){
+  WM.track.event('needs-start','Need or want? started');
   nscore=0;streak=0;bstreak=0;right=0;total=0;nmiss=[];tLeft=60;playing=true;deck=shuffle(items.slice());
   $('startV').hidden=true;$('endV').hidden=true;$('playV').hidden=false;
   $('score').textContent=0;$('streak').textContent=0;$('time').textContent=60;$('ringC').style.strokeDashoffset=0;$('fb').textContent='';

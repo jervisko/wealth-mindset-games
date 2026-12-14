@@ -9,6 +9,7 @@ function route(){
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.dataset.v!==h);
   document.querySelectorAll('.tnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
   document.title=titles[h];
+  if(WM.track)WM.track.page(h,titles[h]);
   if(last!==null)window.scrollTo(0,0);last=h;
 }
 addEventListener('hashchange',route);route();

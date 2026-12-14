@@ -193,6 +193,7 @@ function select(){
 }
 function findEv(id){return E.find(e=>e.id===id)||FIRST[id]||(id==='fi'?fiEvent:null)}
 function resume(run){
+  WM.track.event('life-resume','Life Simulator resumed from save');
   s=run.s;s.earn=new Set(s.earn||[]);s.notes=s.notes||[];s.lastRet=s.lastRet||[];
   shownNW=null;play();
   if(run.phase==='ff'&&run.pend&&run.pend.label){ev=findEv(run.evId);phase='ff';pend=run.pend;ffCard(pend.label,pend.msg,pend.yrs)}
@@ -206,6 +207,7 @@ function badgeGrid(b,fresh=new Set()){
 }
 function begin(id){
   const c=CHARS.find(x=>x.id===id);
+  WM.track.event('life-start/'+id,'Life Simulator started: '+c.n);
   s={ch:id,name:c.n,age:c.age,start:c.age,salary:c.salary,cash:c.cash,inv:c.inv,cc:c.cc,debts:c.debts.map(d=>Object.assign({},d)),rent:c.rent||c.salary*.22,home:null,life:1,rate:id==='trade'?5:0,happy:62,hb:0,
     tags:{save:0,spend:0,risk:0,safe:0,gen:0},f:{},used:{},earn:new Set(),hist:[],notes:[],lastRet:[],minNW:0,maxDebt:0,totalIn:0,retired:false,retAge:null,lastTH:c.salary*.78,turn:0,crashes:0};
   s.minNW=nw(s);s.maxDebt=debtTot(s);if(debtTot(s)>0)s.f.hadDebt=1;s.hist.push({a:s.age,v:nw(s)});
@@ -321,6 +323,7 @@ function persona(){
 }
 function finish(){
   clearRun();phase=null;
+  WM.track.event('life-finish/'+s.ch,'Life Simulator finished: '+s.name);
   const v=nw(s),b=getB(),fresh=new Set();
   if(v>=1e6)s.earn.add('millionaire');if(v>=3e6)s.earn.add('multi');
   if(s.retAge&&s.retAge<60)s.earn.add('early');if(s.retAge&&s.retAge<50)s.earn.add('ultra');

@@ -50,7 +50,7 @@ async function draw(o){
 WM.siteURL=SITE;
 WM.emoji=g=>(g||[]).map(r=>EMO[r]||'⬜').join('');
 WM.share=async function(o){
-  cur=o;blob=null;$('shmMsg').textContent='';$('shmImg').removeAttribute('src');
+  cur=o;blob=null;WM.track.event('share-open/'+(o.hash||'game'),'Opened share card: '+o.title);$('shmMsg').textContent='';$('shmImg').removeAttribute('src');
   m.hidden=false;document.body.style.overflow='hidden';
   $('shmHint').textContent=matchMedia('(pointer:coarse)').matches?'Press and hold the image to save it, then post it to your story.':'Right-click the image to save it.';
   $('shmShare').hidden=!navigator.share;
@@ -59,10 +59,10 @@ WM.share=async function(o){
   cv.toBlob(b=>blob=b,'image/png');
 };
 const fullText=()=>`${cur.text}\n${SITE}${cur.hash?'#'+cur.hash:''}`;
-$('shmCopy').addEventListener('click',()=>{const t=fullText();
+$('shmCopy').addEventListener('click',()=>{const t=fullText();WM.track.event('share-copy/'+(cur.hash||'game'),'Copied share text');
   navigator.clipboard.writeText(t).then(()=>$('shmMsg').textContent='Copied. Paste it anywhere!',()=>{$('shmMsg').textContent=t})});
 $('shmShare').addEventListener('click',async()=>{
-  const t=fullText();
+  const t=fullText();WM.track.event('share-native/'+(cur.hash||'game'),'Used phone share button');
   try{
     if(blob&&navigator.canShare){const f=new File([blob],'wealth-mindset-result.png',{type:'image/png'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t});return}}
     await navigator.share({text:t});
