@@ -31,7 +31,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp -r index.html js data og.png apple-touch-icon.png CNAME _site/
+          cp -r *.html js css data og.png apple-touch-icon.png CNAME _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
