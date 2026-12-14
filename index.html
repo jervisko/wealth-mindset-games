@@ -393,11 +393,21 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .lbar{height:12px;background:#f3dfc0;border-radius:8px;overflow:hidden}.lbar i{display:block;height:100%;border-radius:8px;transition:width .4s,background .4s}
 .lchart{display:block;width:100%;height:150px;margin:6px 0}
 .lplan{background:var(--peach);border-radius:16px;padding:12px;display:grid;gap:10px}
+.lplan{margin-top:12px}.lplan[hidden]{display:none}
+.lplan.flash{box-shadow:0 0 0 3px var(--sun);animation:pop .45s both}
+.lplan-new{font-weight:800;font-size:14px;color:#2b1300;background:var(--yel);border-radius:10px;padding:6px 10px}
+.lplan-new[hidden]{display:none}
+.lact{margin-top:12px}.lact:empty{display:none}.lact .btn{width:100%}
+.lnext-hint{color:var(--gold)!important;font-weight:700;margin:-6px 0 0!important}
+.lmoney{margin-top:14px;border-top:2px dashed #f0dcbc;padding-top:10px}
+.ltips{background:#2b1300;color:#fff3e0;border-radius:16px;padding:12px 14px;margin:10px 0 0;animation:pop .45s both}
+.ltips b{color:var(--gold)}.ltips ol{margin:6px 0 10px;padding-left:20px;font-size:15px}.ltips li{margin:3px 0}
+.ltips .btn{min-height:40px}
 .lpl{display:block;font-size:13px;font-weight:800;margin-bottom:4px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{min-height:40px;padding:0 12px;border-radius:10px;background:#fff;color:#2b1300;border:2px solid #f0d2a6;font-size:14px}
 .seg button.on{background:#2b1300;color:#fff;border-color:#2b1300}.seg button:disabled{opacity:.4}
 .lhint{margin:0;font-size:14px;color:#5a3a1a}.lhint .bad{color:var(--red)}
-.lcard{margin-top:14px;background:#2b1300;color:#fff3e0;border-radius:20px;padding:18px}
+.lcard{margin-top:12px;background:#2b1300;color:#fff3e0;border-radius:20px;padding:18px}
 .lcard.flip{animation:pop .45s both}
 .lck{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.02em}
 .lcard h3{font-size:clamp(22px,4.5vw,28px);margin:6px 0}.lcard p{margin:0 0 14px;color:#f3d2a6}

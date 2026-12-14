@@ -221,21 +221,30 @@ function play(){
       <div class="lnw"><span>Net worth</span><b id="lNW"></b></div>
     </div>
     <div class="ltl"><div id="lTl"></div></div>
-    <div class="lstats" id="lStats"></div>
-    <div class="lhap"><span>Happiness</span><div class="lbar"><i id="lHap"></i></div><b id="lHapN"></b></div>
-    <svg class="lchart" id="lChart" role="img" aria-label="Your net worth over time"></svg>
-    <div class="lplan">
+    ${tipsSeen()?'':`<div class="ltips" id="lTips"><b>How to play</b><ol><li>Each card is a life event. Pick what you would do.</li><li>Then set how much you invest and how you want to live.</li><li>Fast-forward 3 years and watch your net worth. Can you reach $1M by 65?</li></ol><button class="btn" id="lTipsOk">Got it</button></div>`}
+    <div class="lcard" id="lCard"></div>
+    <div class="lplan" id="lPlan" hidden>
+      <div class="lplan-new" id="lPlanNew" hidden>New: set your money plan. You can change it any time.</div>
       <div><span class="lpl">Invest from each paycheck</span><div class="seg" id="lRate">${RATES.map(r=>`<button data-r="${r}">${r}%</button>`).join('')}</div></div>
       <div><span class="lpl">Lifestyle</span><div class="seg" id="lLife">${LIFE_N.map((n,j)=>`<button data-l="${j}">${n}</button>`).join('')}</div></div>
       <p class="lhint" id="lHint"></p>
     </div>
-    <div class="lcard" id="lCard"></div>
+    <div class="lact" id="lAct"></div>
+    <div class="lmoney"><span class="lpl">Your money</span>
+    <div class="lstats" id="lStats"></div>
+    <div class="lhap"><span>Happiness</span><div class="lbar"><i id="lHap"></i></div><b id="lHapN"></b></div>
+    <svg class="lchart" id="lChart" role="img" aria-label="Your net worth over time"></svg>
+    </div>
   </div>`;
+  if($('lTipsOk'))$('lTipsOk').addEventListener('click',()=>{try{localStorage.setItem('wm-life-tips','1')}catch(e){}$('lTips').remove()});
   $('lRate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||s.retired)return;s.rate=+b.dataset.r;hud();save()});
   $('lLife').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.life=+b.dataset.l;hud();save()});
   new ResizeObserver(chart).observe($('lChart'));
-  hud();
+  hud();showPlan(false);
 }
+function tipsSeen(){try{return localStorage.getItem('wm-life-tips')==='1'}catch(e){return true}}
+function showPlan(first){const p=$('lPlan');if(!p)return;if(!s.f.planShown&&!first)return;p.hidden=false;
+  if(first&&!s.f.planShown){s.f.planShown=1;$('lPlanNew').hidden=false;p.classList.add('flash')}}
 let shownNW=null;
 function hud(anim){
   const v=nw(s);
@@ -268,6 +277,7 @@ function chart(){
    <text x="${pl}" y="${H0-4}" font-size="11" fill="#9a6a3a">Age ${xs}</text><text x="${W0-pr}" y="${H0-4}" font-size="11" fill="#9a6a3a" text-anchor="end">65</text>`;
 }
 function nextEvent(forced){
+  if($('lAct'))$('lAct').innerHTML='';
   if(s.age>=65){finish();return}
   let e=forced&&forced.c?forced:null;
   const fi=!s.retired&&!s.f.fiDeclined&&s.age<62&&(s.inv+s.cash)*.04>=costs(s,true)&&debtTot(s)<1;
@@ -281,22 +291,26 @@ function nextEvent(forced){
 }
 function choose(j){
   if(busy)return;busy=true;
+  if($('lTips')){try{localStorage.setItem('wm-life-tips','1')}catch(e){}$('lTips').remove()}
   const c=ev.c[j],msg=c.f(s);s.used[ev.id]=(s.used[ev.id]||0)+1;if(ev.id==='crash')s.crashes++;
-  hud(true);
+  showPlan(true);hud(true);
   const yrs=Math.min(3,65-s.age);
   busy=false;phase='ff';pend={label:c.l,msg,yrs};save();
   ffCard(c.l,msg,yrs);
 }
 function ffCard(label,msg,yrs){
-  $('lCard').innerHTML=`<div class="lck">You chose: ${label}</div><p class="lres">${msg}</p><button class="btn big" id="lFF">${yrs>0?`Fast-forward ${yrs} year${yrs>1?'s':''} ▶`:'See how your life turned out'}</button>`;
+  $('lCard').innerHTML=`<div class="lck">You chose: ${label}</div><p class="lres">${msg}</p>${s.f.planShown&&!s.retired?'<p class="lnext-hint">Check your money plan below, then fast-forward.</p>':''}`;
+  $('lAct').innerHTML=`<button class="btn big" id="lFF">${yrs>0?`Fast-forward ${yrs} year${yrs>1?'s':''} ▶`:'See how your life turned out'}</button>`;
   $('lFF').addEventListener('click',()=>advance(yrs));
 }
 function nextCard(chips){
+  if($('lAct'))$('lAct').innerHTML='';
   $('lCard').innerHTML=`<div class="lck">Age ${s.age}${chips?'':' · Welcome back'}</div>${chips?`<div class="lchips">${chips}</div>`:'<p class="lres">Pick up right where you left off.</p>'}<button class="btn big" id="lNext">Next life event</button>`;
   $('lNext').addEventListener('click',()=>nextEvent());
 }
 function advance(yrs){
-  if(busy)return;busy=true;$('lFF').disabled=true;
+  if(busy)return;busy=true;
+  if($('lPlanNew'))$('lPlanNew').hidden=true;if($('lPlan'))$('lPlan').classList.remove('flash');$('lFF').disabled=true;
   const v0=nw(s),sal0=s.salary;s.notes=[];s.lastRet=[];let k=0;
   const stepY=()=>{if(k<yrs){year(s);k++;hud(true);setTimeout(stepY,reduce?0:420)}else done()};
   const done=()=>{busy=false;
