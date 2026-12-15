@@ -80,6 +80,11 @@ const m=n=>'$'+n.toLocaleString('en-US');
 const W='https://www.youtube.com/watch?v=';
 const mid=n=>n.startsWith('You')?'y'+n.slice(1):n;
 const gens=[
+ ()=>{const a=rnd(400,800,50),b=rnd(450,900,50),d=rnd(3,8),x=rnd(25,40,5),c=rnd(2,5),Y=rnd(18,25),s1=fvS(b,d),cash=s1[d]*(100-x)/100,hold=Array.from({length:c},(_,i)=>cash+b*12*(i+1));return{
+  t:`Two investors, one market crash. ${Y} years later.`,src:'POV: You Woke Up and Never Had to Work Again',v:'F6op_dD8GHc',
+  a:{n:'You',av:'you',f:[`Invests ${m(a)} a month`,`Rides out a ${x}% crash in year ${d}`,'Keeps investing and never sells']},
+  b:{n:'Morgan',av:'morgan',f:[`Invests ${m(b)} a month`,`Sells everything in the ${x}% crash`,`Waits ${c} years in cash to buy back in`]},
+  sa:fvS(a,Y),sb:s1.concat(hold,fvS(b,Y-d-c,8,hold[c-1]).slice(1)),l:w=>w==='a'?(a<b?'You put in less every month and still won. Selling in a panic turned a temporary drop into a permanent loss.':'Same crash, different choice. Staying invested let the recovery work for you.'):'Morgan\'s bigger deposits covered the panic sale this time. But selling at the bottom still cost years of growth.'}},
  ()=>{const S=rnd(50,85,5)*1000,a=rnd(700,1200,50),b=rnd(0,300,50),Y=rnd(15,25);return{
   t:`Same salary. Same job. ${Y} years later.`,src:'POV: You and Your Best Friend Earned the Same Salary',v:'rMfW5c5iMSk',
   a:{n:'You',av:'you',f:[`Earns ${k(S)} a year`,'Drives a paid-off used truck',`Invests ${m(a)} a month`]},
