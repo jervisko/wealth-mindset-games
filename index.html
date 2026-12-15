@@ -66,6 +66,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .hero h1 span{color:var(--gold)}
 .hero p{font-size:17px;max-width:44ch;margin:0 0 20px;color:#d9dcea}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero .hero-free{font-weight:800;font-size:18px;color:#2b1300;background:var(--yel);display:inline-block;border-radius:14px;padding:5px 14px;margin:0 0 12px}
+@media(max-width:520px){.hero .hero-free{font-size:16px}}
+.cta-col{display:flex;flex-direction:column;gap:8px}
+.cta-note{font-size:14px;font-weight:600;color:#4a2508}
 .hero nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .hero nav a{color:var(--cream);border:2px solid #3a4a6e;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;text-decoration:none}
 .hero nav a:hover{border-color:var(--gold)}
@@ -79,8 +83,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     <div>
       <div class="brand"><i></i>Wealth Mindset POV</div>
       <h1>Same salary.<br><span>Different life.</span></h1>
+      <p class="hero-free">Free money games. No sign-up, just play.</p>
       <p>Two neighbors earn the exact same paycheck. Watch what happens to their money, then live your own money life from 18 to 65.</p>
-      <div class="ctas"><button class="btn big" id="heroPlay">Play the Life Simulator</button><a href="#richer" class="small" style="color:#4a2508;font-weight:600" id="heroBest"></a></div>
+      <div class="ctas"><div class="cta-col"><button class="btn big" id="heroPlay">Play the Life Simulator</button><span class="cta-note">5 minutes · Free · Works on your phone</span></div><a href="#richer" class="small" style="color:#4a2508;font-weight:600" id="heroBest"></a></div>
       
     </div>
     <div class="scene" aria-label="Animated scene: you in a modest house investing, your neighbor with a big house, truck and boat on payments. Their net worth counters race over 20 years.">
@@ -181,7 +186,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     </a>
     <div class="tgrid">
       <a class="tile" href="#richer">
-        <div class="art" style="background:#ff8a1f" id="tArt1"><span class="badge">Start here</span></div>
+        <div class="art" style="background:#ff8a1f" id="tArt1"><span class="badge">Quick game · 2 min</span></div>
         <div class="tx"><h3>Who ends up richer?</h3><p>Two people, two money choices. Pick the winner, guess the gap, watch the money race.</p><span class="go">Play</span></div>
       </a>
       <a class="tile" href="#planner">
