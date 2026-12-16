@@ -469,7 +469,10 @@ function finish(){
     ${unlocked.length?`<div class="lunlock">New character unlocked: <b>${unlocked.map(c=>c.n).join(', ')}</b></div>`:''}
     ${badgeGrid(b,fresh)}
     <div class="endbtns"><button class="btn big" id="lShare">Share my life</button><button class="btn lite big" id="lAgain">Play another life</button></div>
-    <p class="lmore">Next: <a href="#daily">today's daily challenge</a> or <a href="#richer">Who ends up richer?</a></p>
+    ${(()=>{const ds=WM.daily&&WM.daily.status();if(!ds)return '';return ds.played
+      ?`<div class="ldaily done"><div><b>Today's daily challenge: done ${WM.emoji(ds.grid)}</b><span>${ds.streak>1?`🔥 ${ds.streak}-day streak. `:''}A new one unlocks in ${ds.countdown}. Come back tomorrow!</span></div></div>`
+      :`<a class="ldaily" href="#daily"><div><b>Keep going: today's daily challenge</b><span>3 real-life money decisions, new every day.${ds.streak>0?` 🔥 Keep your ${ds.streak}-day streak alive.`:' Start a streak today.'}</span></div><span class="btn">Play daily #${ds.num}</span></a>`})()}
+    <p class="lmore">Or try <a href="#richer">Who ends up richer?</a> or <a href="#need-or-want">Need or want?</a></p>
   </div>`;
   if(v>=1e6||fresh.size)confetti(220);
   $('lAgain').addEventListener('click',()=>{select();root.scrollIntoView({behavior:reduce?'auto':'smooth'})});

@@ -96,6 +96,6 @@ function banner(){
   el.innerHTML=`<div class="db-l"><span class="db-k">Daily challenge #${dayNum()}</span><b>${h?`Done: ${h.s.toLocaleString('en-US')} pts ${WM.emoji(h.g)}`:'Today\'s challenge is live'}</b><span>${sk>0?`🔥 ${sk}-day streak`:'Start a streak today'}</span></div><span class="btn">${h?'See result':'Play'}</span>`;
 }
 setInterval(()=>{const c=$('dCd');if(c)c.textContent=countdown();if(document.visibilityState==='visible'&&load().last!==dkey()&&$('dailyBox').querySelector('#dShare')&&!load().hist[dkey()])render()},1000);
-WM.daily={today,finish,render};
+WM.daily={today,finish,render,status(){const d=load(),h=d.hist[dkey()];return{num:dayNum(),played:!!h,score:h?h.s:0,grid:h?h.g:[],streak:liveStreak(d),countdown:countdown()}}};
 render();
 }

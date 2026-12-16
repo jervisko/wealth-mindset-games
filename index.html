@@ -454,6 +454,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 @media(max-width:600px){.lfacts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lfacts div{background:var(--peach);border-radius:12px;padding:10px}.lfacts span{display:block;font-size:12px;color:#7a4a1c}.lfacts b{font-size:18px}
 .lunlock{background:#2b1300;color:#fff;border-radius:14px;padding:12px;font-weight:600;margin-bottom:6px;animation:pop .6s both}.lunlock b{color:var(--gold)}
+.ldaily{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;margin:18px 0 6px;background:#2b1300;color:#fff3e0;border-radius:18px;padding:14px 16px;text-decoration:none;box-shadow:0 6px 0 #6b3b10;animation:pop .5s both}
+.ldaily b{display:block;font-size:18px;color:var(--gold)}.ldaily span{font-size:14px;color:#f3d2a6}
+.ldaily .btn{flex:none;display:inline-flex;align-items:center;min-height:46px;padding:0 16px;color:#fff;font-size:15px}
+.ldaily.done{background:#2b7a5b;box-shadow:0 6px 0 #1b4f3b}.ldaily.done b{color:#fff}.ldaily.done span{color:#e4f7ee}
+@media(max-width:480px){.ldaily{flex-direction:column;align-items:stretch}.ldaily .btn{justify-content:center}}
 .lmore{margin-top:14px;color:#5a3a1a}.lmore a{color:#2b1300;font-weight:800}
 .shm{position:fixed;inset:0;background:rgba(43,19,0,.6);z-index:60;display:grid;place-items:center;padding:16px}
 .shm[hidden]{display:none}
