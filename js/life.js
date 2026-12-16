@@ -29,7 +29,7 @@ const BADGES=[
 const getB=()=>st.get(BKEY)||{};
 let s=null,ev=null,busy=false,phase=null,pend={};
 const RUN='wm-life-run';
-function save(){if(!s)return;st.set(RUN,{v:1,s:Object.assign({},s,{earn:[...s.earn]}),phase,evId:ev&&ev.id,pend})}
+function save(){if(!s)return;st.set(RUN,{v:1,s:Object.assign({},s,{earn:[...s.earn],rv:s.rv?Object.assign({},s.rv,{earn:[...s.rv.earn]}):null}),phase,evId:ev&&ev.id,pend})}
 const clearRun=()=>{try{localStorage.removeItem(RUN)}catch(e){}};
 
 /* ---------- money helpers ---------- */
@@ -46,15 +46,15 @@ function costs(x,noC){
 function pay(x,amt){const c=Math.min(x.cash,amt);x.cash-=c;x.cc+=amt-c}
 function gauss(){let u=0;for(let j=0;j<6;j++)u+=R();return(u-3)/Math.sqrt(.5)}
 
-function year(x){
+function year(x,sh){
   x.age++;
-  let ret=x.f.rebound>0?(x.f.rebound--,.22):Math.max(-.12,Math.min(.32,.08+.13*gauss()));
+  let ret=x.f.rebound>0?(x.f.rebound--,.22):sh?sh.ret:Math.max(-.12,Math.min(.32,.08+.13*gauss()));
   x.lastRet.push(ret);
   if(x.retired){
     const need=costs(x);x.retCost*=1.03;x.inv=x.inv*(1+ret);x.cash*=1.015;
     const w=Math.min(x.cash,need);x.cash-=w;x.inv-=need-w;if(x.inv<0){x.cc+=-x.inv;x.inv=0}
   }else{
-    x.salary*=1+.02+R()*.025;
+    x.salary*=1+(sh?sh.raise:.02+R()*.025);
     if(!x.home)x.rent*=1.03;
     const th=takeHome(x),contrib=x.salary*x.rate/100,match=x.rate>=5&&!x.f.noMatch?x.salary*.04:0;
     let dp=0;for(const d of x.debts){d.bal*=1+d.rate;if(d.defer)continue;const p=Math.min(d.bal,d.pay);d.bal-=p;dp+=p}
@@ -200,9 +200,10 @@ function select(){
 function findEv(id){return E.find(e=>e.id===id)||FIRST[id]||(id==='fi'?fiEvent:null)}
 function resume(run){
   WM.track.event('life-resume','Life Simulator resumed from save');
-  s=run.s;s.earn=new Set(s.earn||[]);s.notes=s.notes||[];s.lastRet=s.lastRet||[];
+  s=run.s;s.earn=new Set(s.earn||[]);s.notes=s.notes||[];s.lastRet=s.lastRet||[];s.story=s.story||[];s.ms=s.ms||{};
+  if(s.rv){s.rv.earn=new Set(Array.isArray(s.rv.earn)?s.rv.earn:[]);s.rv.notes=[];s.rv.lastRet=[]}
   shownNW=null;play();
-  if(run.phase==='ff'&&run.pend&&run.pend.label){ev=findEv(run.evId);phase='ff';pend=run.pend;ffCard(pend.label,pend.msg,pend.yrs)}
+  if(run.phase==='ff'&&run.pend&&run.pend.label){ev=findEv(run.evId);phase='ff';pend=run.pend;ffCard(pend.label,pend.msg,pend.yrs,pend.rl)}
   else if(run.phase==='next'){phase='next';pend=run.pend||{};nextCard(pend.chips||'')}
   else{const e=findEv(run.evId);s.turn=Math.max(0,(s.turn||1)-1);nextEvent(e||undefined)}
   root.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
@@ -215,7 +216,14 @@ function newState(id,c){
   return{ch:id,name:c.n,age:c.age,start:c.age,salary:c.salary,cash:c.cash,inv:c.inv,cc:c.cc,debts:c.debts.map(d=>Object.assign({},d)),rent:c.rent||c.salary*.22,home:null,life:1,rate:id==='trade'?5:0,happy:62,hb:0,
     tags:{save:0,spend:0,risk:0,safe:0,gen:0},f:{},used:{},earn:new Set(),hist:[],notes:[],lastRet:[],minNW:0,maxDebt:0,totalIn:0,retired:false,retAge:null,lastTH:c.salary*.78,turn:0,crashes:0};
 }
-function seed(){s.minNW=nw(s);s.maxDebt=debtTot(s);if(debtTot(s)>0)s.f.hadDebt=1;if(s.home)s.homeAge=s.age;s.hist.push({a:s.age,v:nw(s)})}
+const RNAMES=['Jordan','Taylor','Chris','Morgan','Jamie','Drew','Riley','Casey'];
+function seed(){s.minNW=nw(s);s.maxDebt=debtTot(s);if(debtTot(s)>0)s.f.hadDebt=1;if(s.home)s.homeAge=s.age;s.hist.push({a:s.age,v:nw(s)});
+  s.story=[];s.ms={};
+  const r=JSON.parse(JSON.stringify(Object.assign({},s,{earn:[],story:[],ms:{}})));r.earn=new Set();r.rname=RNAMES[Math.floor(R()*RNAMES.length)];r.f.planShown=1;s.rv=r;mirrorPlan()}
+function mirrorPlan(){const r=s.rv;if(!r||r.retired)return;const pr=s.pRate!=null?s.pRate:s.rate,pl=s.pLife!=null?s.pLife:s.life;const i=RATES.indexOf(pr);r.rate=RATES[RATES.length-1-(i<0?0:i)];r.life=2-pl}
+function rivalPick(e,j){const n=e.c.length;if(e.id==='fi'){const fi=(s.rv.inv+s.rv.cash)*.04>=costs(s.rv,true)&&debtTot(s.rv)<1;return fi?0:1}
+  let k=n-1-j;if(k===j)k=0;if(e.c[k].need&&!e.c[k].need(s.rv)){const alt=e.c.findIndex((c,q)=>q!==j&&(!c.need||c.need(s.rv)));k=alt<0?e.c.findIndex(c=>!c.need||c.need(s.rv)):alt}return Math.max(0,k)}
+const rvName=()=>s.rv?s.rv.rname:'';
 function begin(id){
   const c=CHARS.find(x=>x.id===id);
   WM.track.event('life-start/'+id,'Life Simulator started: '+c.n);
@@ -329,6 +337,7 @@ function play(){
       <div class="lnw"><span>Net worth</span><b id="lNW"></b></div>
     </div>
     <div class="ltl"><div id="lTl"></div></div>
+    ${s.rv?`<div class="lrival"><div class="lr-av">${av('friend','ok')}</div><div class="lr-tx"><span>Your best friend ${rvName()} · same start, opposite choices</span><b id="lRV"></b></div><em id="lRVd"></em></div>`:''}
     ${tipsSeen()?'':`<div class="ltips" id="lTips"><b>How to play</b><ol><li>Each card is a life event. Pick what you would do.</li><li>Then set how much you invest and how you want to live.</li><li>Fast-forward 3 years and watch your net worth. Can you reach $1M by 65?</li></ol><button class="btn" id="lTipsOk">Got it</button></div>`}
     <div class="lcard" id="lCard"></div>
     <div class="lplan" id="lPlan" hidden>
@@ -345,8 +354,8 @@ function play(){
     </div>
   </div>`;
   if($('lTipsOk'))$('lTipsOk').addEventListener('click',()=>{try{localStorage.setItem('wm-life-tips','1')}catch(e){}$('lTips').remove()});
-  $('lRate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||s.retired)return;s.rate=+b.dataset.r;hud();save()});
-  $('lLife').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.life=+b.dataset.l;hud();save()});
+  $('lRate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||s.retired)return;s.rate=+b.dataset.r;s.pRate=s.rate;hud();save()});
+  $('lLife').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.life=+b.dataset.l;s.pLife=s.life;hud();save()});
   new ResizeObserver(chart).observe($('lChart'));
   hud();showPlan(false);
 }
@@ -360,6 +369,7 @@ function hud(anim){
   const el=$('lNW');el.classList.toggle('neg',v<0);
   if(anim&&!reduce&&shownNW!=null){const a=shownNW,t0=performance.now();const tk=t=>{const p=Math.min(1,(t-t0)/600);el.textContent=usd(a+(v-a)*p);if(p<1)requestAnimationFrame(tk)};requestAnimationFrame(tk)}else el.textContent=usd(v);
   shownNW=v;
+  if(s.rv&&$('lRV')){const rv=nw(s.rv),d=v-rv;$('lRV').textContent=usd(rv);const e=$('lRVd');e.textContent=d>=0?`You're ahead by ${short(d)}`:`You're behind by ${short(-d)}`;e.className=d>=0?'up':'dn'}
   const tot=65-s.start;$('lTl').style.width=Math.min(100,(s.age-s.start)/tot*100)+'%';
   const dt=debtTot(s);
   $('lStats').innerHTML=[['Salary',s.retired?'Retired':usd(s.salary)],['Cash',usd(s.cash)],['Investments',usd(s.inv)],s.home?['Home equity',usd(s.home.value-s.home.mort)]:['Rent',usd(s.rent/12)+'/mo'],['Debt',usd(dt),dt>0?'bad':'']].map(([k,val,c])=>`<div class="${c||''}"><span>${k}</span><b>${val}</b></div>`).join('');
@@ -372,7 +382,7 @@ function hud(anim){
 }
 function chart(){
   const svg=$('lChart');if(!svg||!s)return;const W0=svg.clientWidth||600,H0=150,pl=8,pr=58,pt=12,pb=20;
-  const xs=s.start,xe=65,vals=s.hist.map(h=>h.v),mx=Math.max(1000,...vals)*1.1,mn=Math.min(0,...vals)*1.1;
+  const xs=s.start,xe=65,vals=s.hist.map(h=>h.v).concat(s.rv?s.rv.hist.map(h=>h.v):[]),mx=Math.max(1000,...vals)*1.1,mn=Math.min(0,...vals)*1.1;
   const X=a=>pl+(W0-pl-pr)*(a-xs)/(xe-xs),Y=v=>H0-pb-(H0-pt-pb)*(v-mn)/(mx-mn);
   svg.setAttribute('viewBox',`0 0 ${W0} ${H0}`);
   const pts=s.hist.map(h=>`${X(h.a).toFixed(1)},${Y(h.v).toFixed(1)}`).join(' ');
@@ -380,6 +390,7 @@ function chart(){
   const top=Math.max(...vals)>0&&Y(0)-Y(mx/1.1)>16;const bot=mn<0&&Y(mn/1.1)-Y(0)>16;
   svg.innerHTML=`<line x1="${pl}" x2="${W0-pr}" y1="${Y(0)}" y2="${Y(0)}" stroke="#e2c497"/>${top?`<text x="${W0-pr+6}" y="${Y(mx/1.1)+4}" font-size="11" fill="#9a6a3a">${short(mx/1.1)}</text>`:""}${bot?`<text x="${W0-pr+6}" y="${Y(mn/1.1)+4}" font-size="11" fill="#d62828">-${short(-mn/1.1)}</text>`:""}<text x="${W0-pr+6}" y="${Y(0)+4}" font-size="11" fill="#9a6a3a">$0</text>
    ${s.retAge?`<line x1="${X(s.retAge)}" x2="${X(s.retAge)}" y1="${pt}" y2="${H0-pb}" stroke="#2bb673" stroke-dasharray="4 4"/><text x="${X(s.retAge)+4}" y="${pt+10}" font-size="11" font-weight="700" fill="#2b7a5b">Retired</text>`:''}
+   ${s.rv?`<polyline points="${s.rv.hist.map(h=>`${X(h.a).toFixed(1)},${Y(h.v).toFixed(1)}`).join(' ')}" fill="none" stroke="#8a6a4a" stroke-width="2.5" stroke-dasharray="6 5"/>`:''}
    <polyline points="${pts}" fill="none" stroke="${last.v>=0?'#2bb673':'#d62828'}" stroke-width="3.5" stroke-linejoin="round"/>
    <circle cx="${X(last.a)}" cy="${Y(last.v)}" r="6" fill="#fff" stroke="${last.v>=0?'#2bb673':'#d62828'}" stroke-width="3"/>
    <text x="${pl}" y="${H0-4}" font-size="11" fill="#9a6a3a">Age ${xs}</text><text x="${W0-pr}" y="${H0-4}" font-size="11" fill="#9a6a3a" text-anchor="end">65</text>`;
@@ -401,13 +412,15 @@ function choose(j){
   if(busy)return;busy=true;
   if($('lTips')){try{localStorage.setItem('wm-life-tips','1')}catch(e){}$('lTips').remove()}
   const c=ev.c[j],msg=c.f(s);s.used[ev.id]=(s.used[ev.id]||0)+1;if(ev.id==='crash')s.crashes++;
+  if(ev.id!=='quiet')s.story.push({a:s.age,k:'c',t:c.l,e:ev.t});
+  let rl='';if(s.rv){const rj=rivalPick(ev,j),rc=ev.c[rj];rc.f(s.rv);if(ev.id==='crash')s.rv.crashes=(s.rv.crashes||0)+1;rl=ev.c.length>1?rc.l:'';}
   showPlan(true);hud(true);
   const yrs=Math.min(3,65-s.age);
-  busy=false;phase='ff';pend={label:c.l,msg,yrs};save();
-  ffCard(c.l,msg,yrs);
+  busy=false;phase='ff';pend={label:c.l,msg,yrs,rl};save();
+  ffCard(c.l,msg,yrs,rl);
 }
-function ffCard(label,msg,yrs){
-  $('lCard').innerHTML=`<div class="lck">You chose: ${label}</div><p class="lres">${msg}</p>${s.f.planShown&&!s.retired?'<p class="lnext-hint">Check your money plan below, then fast-forward.</p>':''}`;
+function ffCard(label,msg,yrs,rl){
+  $('lCard').innerHTML=`<div class="lck">You chose: ${label}</div><p class="lres">${msg}</p>${rl&&s.rv?`<p class="lrv-pick">${rvName()} chose: <b>${rl}</b></p>`:''}${s.f.planShown&&!s.retired?'<p class="lnext-hint">Check your money plan below, then fast-forward.</p>':''}`;
   $('lAct').innerHTML=`<button class="btn big" id="lFF">${yrs>0?`Fast-forward ${yrs} year${yrs>1?'s':''} ▶`:'See how your life turned out'}</button>`;
   $('lFF').addEventListener('click',()=>advance(yrs));
 }
@@ -420,7 +433,8 @@ function advance(yrs){
   if(busy)return;busy=true;
   if($('lPlanNew'))$('lPlanNew').hidden=true;if($('lPlan'))$('lPlan').classList.remove('flash');$('lFF').disabled=true;
   const v0=nw(s),sal0=s.salary;s.notes=[];s.lastRet=[];let k=0;
-  const stepY=()=>{if(k<yrs){year(s);k++;hud(true);setTimeout(stepY,reduce?0:420)}else done()};
+  mirrorPlan();if(s.rv){s.rv.notes=[];s.rv.lastRet=[]}
+  const stepY=()=>{if(k<yrs){const sh={ret:Math.max(-.12,Math.min(.32,.08+.13*gauss())),raise:.02+R()*.025};const n0=s.notes.length;year(s,sh);s.notes.slice(n0).forEach(n=>s.story.push({a:s.age,k:/maxed|stop investing/.test(n)?'b':'m',t:n}));if(s.rv)year(s.rv,sh);milestones();k++;hud(true);setTimeout(stepY,reduce?0:420)}else done()};
   const done=()=>{busy=false;
     const v1=nw(s),avg=s.lastRet.length?s.lastRet.reduce((a,b)=>a+b,0)/s.lastRet.length:0;
     const chips=[`<span class="${v1>=v0?'up':'dn'}">Net worth ${v1>=v0?'+':''}${usd(v1-v0)}</span>`,`<span class="${avg>=0?'up':'dn'}">Market ${avg>=0?'+':''}${(avg*100).toFixed(1)}% a year</span>`];
@@ -433,10 +447,19 @@ function advance(yrs){
   };
   stepY();
 }
-function persona(){
-  const t=s.tags,v=nw(s);
-  if(v>=1e6&&s.happy>=70)return['The Balanced Boss','Rich and happy. You enjoyed life without wrecking your future.'];
+function milestones(){const v=nw(s),m=s.ms,add=(k,t,b)=>{if(!m[k]){m[k]=1;s.story.push({a:s.age,k:b?'b':'m',t})}};
+  if(v>0&&s.minNW<0)add('pos','Net worth turned positive');
+  [[1e5,'$100K'],[5e5,'$500K'],[1e6,'$1 million'],[2e6,'$2 million'],[5e6,'$5 million']].forEach(([n,l])=>{if(v>=n)add('nw'+n,`Net worth passed ${l}`)});
+  if(s.f.hadDebt&&debtTot(s)<1)add('df','Became completely debt-free');
+  if(s.home&&s.homeAge&&s.homeAge>s.start)add('home','Became a homeowner');
+  if(s.retired)add('ret','Retired');
+  if(s.cc>s.salary*.6)add('cc','Credit cards maxed out',1);
+  if(s.rv){const d=v-nw(s.rv);if(d>0&&m.rvBehind)add('pass'+s.age,`Passed ${rvName()} in net worth`);m.rvBehind=d<0}}
+function persona(x){x=x||s;
+  const t=x.tags,v=nw(x);
+  if(v>=1e6&&x.happy>=70)return['The Balanced Boss','Rich and happy. You enjoyed life without wrecking your future.'];
   const top=Object.entries(t).sort((a,b)=>b[1]-a[1])[0][0];
+  void x;
   return({save:v>=1e6?['The Quiet Millionaire','Boring choices, extraordinary result. Nobody would guess your net worth.']:['The Careful Saver','You protected every dollar. Next time, let more of it grow.'],
     spend:['The Big Spender','You lived large. Your future self is sending a strongly worded letter.'],
     risk:['The Gambler','High risk, wild swings. Sometimes it paid off. Sometimes it really did not.'],
@@ -462,8 +485,10 @@ function finish(){
     <div class="lck">${s.name} · Age 65</div>
     <h3>${s.retAge?`Retired at ${s.retAge}`:'You made it to 65'}</h3>
     <div class="lbig ${v<0?'neg':''}">${usd(v)}</div><div class="lsub">final net worth${nb?' · new personal best!':''}</div><div class="ltoday">About <b>${usd(v/Math.pow(1.03,65-s.start))}</b> in today's money, after inflation</div>
+    ${s.rv?(()=>{const rv=nw(s.rv),d=v-rv,[rp]=persona(s.rv);return `<div class="lvs ${d>=0?'win':'lose'}"><div class="lvs-row"><div>${av(avKey(),d>=0?'happy':'sad')}<b>You</b><span>${usd(v)}</span></div><i>VS</i><div>${av('friend',d>=0?'sad':'happy')}<b>${rvName()}</b><span>${usd(rv)}</span></div></div><p>${d>=0?`You beat ${rvName()} by <strong>${usd(d)}</strong>`:`${rvName()} beat you by <strong>${usd(-d)}</strong>`}. Same start, same market, opposite choices.${s.rv.retAge?` ${rvName()} retired at ${s.rv.retAge}.`:''} ${rvName()} played like ${rp}.</p></div>`})():''}
     <div class="lper"><b>${pt}</b><span>${pd}</span></div>
     ${meGoal(v)}
+    ${storyHTML()}
     <div class="lready"><span>Retirement readiness</span><div class="lbar"><i style="width:${Math.min(100,ready/1.5)}%;background:${ready>=100?'#2bb673':ready>=60?'#f2b134':'#d62828'}"></i></div><b>${ready}%</b><small>Your savings can pay about ${usd(inc/12)} a month forever, versus ${usd(need/12)} a month in living costs.</small></div>
     <div class="lfacts"><div><span>Total invested</span><b>${usd(s.totalIn)}</b></div><div><span>Crashes survived</span><b>${s.crashes}</b></div><div><span>Peak debt</span><b>${usd(s.maxDebt)}</b></div><div><span>Happiness</span><b>${Math.round(s.happy)}/100</b></div></div>
     ${unlocked.length?`<div class="lunlock">New character unlocked: <b>${unlocked.map(c=>c.n).join(', ')}</b></div>`:''}
@@ -474,12 +499,24 @@ function finish(){
       :`<a class="ldaily" href="#daily"><div><b>Keep going: today's daily challenge</b><span>3 real-life money decisions, new every day.${ds.streak>0?` 🔥 Keep your ${ds.streak}-day streak alive.`:' Start a streak today.'}</span></div><span class="btn">Play daily #${ds.num}</span></a>`})()}
     <p class="lmore">Or try <a href="#richer">Who ends up richer?</a> or <a href="#need-or-want">Need or want?</a></p>
   </div>`;
-  if(v>=1e6||fresh.size)confetti(220);
+  if(v>=1e6||fresh.size||(s.rv&&v>nw(s.rv)))confetti(220);
   $('lAgain').addEventListener('click',()=>{select();root.scrollIntoView({behavior:reduce?'auto':'smooth'})});
-  $('lShare').addEventListener('click',()=>WM.share({title:'Life Simulator',av:avKey(),mood:v>=500000?'happy':'ok',big:usd(v),sub:s.retAge?`Retired at ${s.retAge} · ${s.ch==='me'?'Played as me':s.name}`:`Net worth at 65 · ${s.ch==='me'?'Played as me':s.name}`,tag:pt,lines:[`${Object.keys(b).length}/${BADGES.length} badges · happiness ${Math.round(s.happy)}/100`],
-    text:`I played the Wealth Mindset Life Simulator as ${s.ch==='me'?'myself':s.name} and hit 65 with ${usd(v)}${s.retAge?`, retired at ${s.retAge}`:''}. My money personality: ${pt}. Can you beat me?`,hash:'life'}));
+  $('lShare').addEventListener('click',()=>WM.share({title:'Life Simulator',av:avKey(),mood:v>=500000?'happy':'ok',big:usd(v),sub:s.retAge?`Retired at ${s.retAge} · ${s.ch==='me'?'Played as me':s.name}`:`Net worth at 65 · ${s.ch==='me'?'Played as me':s.name}`,tag:pt,lines:storyHighlights(v).concat([`${Object.keys(b).length}/${BADGES.length} badges · happiness ${Math.round(s.happy)}/100`]),
+    text:`I played the Wealth Mindset Life Simulator as ${s.ch==='me'?'myself':s.name} and hit 65 with ${usd(v)}${s.retAge?`, retired at ${s.retAge}`:''}. My money personality: ${pt}.${s.rv?` ${v>=nw(s.rv)?`I beat my best friend by ${usd(v-nw(s.rv))}`:`My best friend beat me by ${usd(nw(s.rv)-v)}`} with opposite choices.`:''} Can you beat me?`,hash:'life'}));
   root.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
+function storyHTML(){
+  const st0=(s.story||[]);if(!st0.length)return '';
+  const items=st0.concat(s.retAge&&!st0.some(x=>x.t==='Retired')?[{a:s.retAge,k:'m',t:'Retired'}]:[]).sort((p,q)=>p.a-q.a);
+  const li=x=>`<li class="k-${x.k}"><span class="sa">${x.a}</span><span class="st">${x.k==='c'?`${x.t}<small>${x.e}</small>`:x.t}</span></li>`;
+  const first=items.slice(0,8),rest=items.slice(8);
+  return `<div class="lstory"><h4>Your life story</h4><ol>${first.map(li).join('')}</ol>${rest.length?`<details><summary>Show the full story (${rest.length} more)</summary><ol>${rest.map(li).join('')}</ol></details>`:''}</div>`;
+}
+function storyHighlights(v){const L=[],m=(s.story||[]).filter(x=>x.k==='m');
+  const big=[...m].reverse().find(x=>/passed \$/.test(x.t));if(big)L.push(`${big.t.replace('Net worth passed','Hit')} at ${big.a}`);
+  if(s.retAge)L.push(`Retired at ${s.retAge}`);else{const df=m.find(x=>/debt-free/.test(x.t));if(df)L.push(`Debt-free at ${df.a}`)}
+  if(s.rv){const d=v-nw(s.rv);L.push(d>=0?`Beat my best friend by ${short(d)}`:`Lost to my best friend by ${short(-d)}`)}
+  return L.slice(0,2)}
 WM.life={select};
 select();
 }
