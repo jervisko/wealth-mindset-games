@@ -80,6 +80,11 @@ const m=n=>'$'+n.toLocaleString('en-US');
 const W='https://www.youtube.com/watch?v=';
 const mid=n=>n.startsWith('You')?'y'+n.slice(1):n;
 const gens=[
+ ()=>{const a=rnd(200,500,50),x=rnd(150,500,50),b=a+x,sp=rnd(20,60,5),Y=rnd(12,25);return{
+  t:`Both just hit their first $100K. ${Y} years later.`,src:'POV: You Reached Your First $100,000',v:'pldL21y49h4',
+  a:{n:'You',av:'you',f:['Leaves the full $100K invested',`Adds ${m(a)} a month`,'Never touches it, even in a crash']},
+  b:{n:'Casey',av:'casey',f:[`Spends ${k(sp*1000)} of it to celebrate`,`Keeps ${k((100-sp)*1000)} invested`,`Adds ${m(b)} a month from then on`]},
+  sa:fvS(a,Y,8,100000),sb:fvS(b,Y,8,(100-sp)*1000),l:w=>w==='a'?`Casey added ${m(x)} more every month and still fell short. The ${k(sp*1000)} you left alone kept growing the whole time.`:`Casey's extra ${m(x)} a month made up for the spending this time. But it meant finding that extra money every month for ${Y} years.`}},
  ()=>{const a=rnd(400,800,50),b=rnd(450,900,50),d=rnd(3,8),x=rnd(25,40,5),c=rnd(2,5),Y=rnd(18,25),s1=fvS(b,d),cash=s1[d]*(100-x)/100,hold=Array.from({length:c},(_,i)=>cash+b*12*(i+1));return{
   t:`Two investors, one market crash. ${Y} years later.`,src:'POV: You Woke Up and Never Had to Work Again',v:'F6op_dD8GHc',
   a:{n:'You',av:'you',f:[`Invests ${m(a)} a month`,`Rides out a ${x}% crash in year ${d}`,'Keeps investing and never sells']},
