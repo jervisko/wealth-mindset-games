@@ -1,4 +1,4 @@
-/* ---------- Need or want? (with context) ---------- */
+/* ---------- Need or Want? (with context) ---------- */
 {
 const {$,st,usd,confetti}=WM;
 const R=(lo,hi,step=1)=>lo+step*Math.floor(Math.random()*((hi-lo)/step+1));
@@ -125,9 +125,9 @@ document.addEventListener('keydown',e=>{if(!playing||location.hash!=='#need-or-w
   if(!lock&&e.key==='ArrowRight'){e.preventDefault();pick('W')}
   if(lock&&mode==='learn'&&(e.key==='Enter'||e.key===' ')&&$('nwNext')&&document.activeElement!==$('nwNext')){e.preventDefault();$('nwNext').click()}});
 $('copyB').addEventListener('click',()=>{const speed=mode==='speed';
-  WM.share(speed?{title:'Need or want? Speed mode',big:`${score} pts`,sub:`${right} of ${total} right in 60 seconds`,tag:srank(score),av:'you',lines:[`Best streak: ${bstreak}`],
+  WM.share(speed?{title:'Need or Want? Speed mode',big:`${score} pts`,sub:`${right} of ${total} right in 60 seconds`,tag:srank(score),av:'you',lines:[`Best streak: ${bstreak}`],
     text:`I scored ${score} points in Need or Want? Speed mode: ${right}/${total} right in 60 seconds.\n${srank(score)}. Can you beat me?`,hash:'need-or-want'}
-  :{title:'Need or want?',grid:res.slice(),big:`${right}/${ROUND}`,sub:'money choices right',tag:rank(right),av:'you',
+  :{title:'Need or Want?',grid:res.slice(),big:`${right}/${ROUND}`,sub:'money choices right',tag:rank(right),av:'you',
     text:`I got ${right}/${ROUND} on Need or Want? ${WM.emoji(res)}\n${rank(right)}. Can you beat me?`,hash:'need-or-want'})});
 window.__stopNeeds=()=>{clearInterval(tick);playing=false;$('playV').hidden=true;$('endV').hidden=true;$('startV').hidden=false};
 }

@@ -1,7 +1,7 @@
 {
 const $=id=>document.getElementById(id);
 const usd=n=>(n<0?'-':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US');
-const short=n=>n>=1e6?'$'+(n/1e6).toFixed(2)+'M':n>=1e3?'$'+Math.round(n/1e3)+'K':'$'+Math.round(n);
+const short=n=>n>=1e6?'$'+(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':n>=1e3?'$'+Math.round(n/1e3)+'K':'$'+Math.round(n);
 const st={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -160,7 +160,7 @@ function start(m){
   mode=m==='daily'?'daily':'normal';
   if(mode==='daily'){const d=WM.daily.today();dnum=d.num;const idx=d.pick(gens.length,3);R=d.rng;order=idx.map(j=>{const o=gens[j]();return()=>o});R=Math.random;}
   else order=gens.slice().sort(()=>Math.random()-.5);
-  TOT=order.length*MAX;WM.track.event(mode==='daily'?'daily-start':'richer-start',mode==='daily'?'Daily challenge started':'Who ends up richer? started');$('rHeadT').textContent=mode==='daily'?`Daily challenge #${dnum}`:'Who ends up richer?';
+  TOT=order.length*MAX;WM.track.event(mode==='daily'?'daily-start':'richer-start',mode==='daily'?'Daily challenge started':'Who ends up richer? started');$('rHeadT').textContent=mode==='daily'?`Daily Challenge #${dnum}`:'Who Ends Up Richer?';
   $('rHeadP').textContent=mode==='daily'?'Three rounds. Same numbers for everyone today. One shot.':'Pick the winner for 100 points. Guess how much richer they end up for up to 400 more. New numbers every game.';
   i=0;score=0;missed=[];res=[];$('rStartV').hidden=true;$('rEndV').hidden=true;$('rPlayV').hidden=false;show();}
 $('duo').addEventListener('click',e=>{
@@ -226,7 +226,7 @@ $('lockB').addEventListener('click',()=>{
 function rank(s){const p=s/TOT;return p>=.85?'Wealth mindset unlocked':p>=.65?'Thinks like a millionaire':p>=.45?'On the right track':'Time to binge the channel'}
 function end(){
   WM.track.event(mode==='daily'?'daily-finish':'richer-finish',mode==='daily'?'Daily challenge finished':'Who ends up richer? finished');
-  if(mode==='daily'){const r=res.slice();$('rPlayV').hidden=true;$('rStartV').hidden=false;mode='normal';$('rHeadT').textContent='Who ends up richer?';WM.daily.finish({score,tot:TOT,res:r});location.hash='daily';return}
+  if(mode==='daily'){const r=res.slice();$('rPlayV').hidden=true;$('rStartV').hidden=false;mode='normal';$('rHeadT').textContent='Who Ends Up Richer?';WM.daily.finish({score,tot:TOT,res:r});location.hash='daily';return}
   $('rPlayV').hidden=true;$('rEndV').hidden=false;
   $('rFinal').textContent=score.toLocaleString('en-US');$('rOutOf').textContent=`out of ${TOT.toLocaleString('en-US')}`;$('rRank').textContent=rank(score);
   const b=st.get(bk),nb=b==null||score>b;if(nb)st.set(bk,score);
@@ -236,7 +236,7 @@ function end(){
   bestTxt();$('rCopyMsg').textContent='';$('rbox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
 $('rStartB').addEventListener('click',()=>start());$('rAgain').addEventListener('click',()=>start());$('heroPlay').addEventListener('click',()=>{location.hash='life'});
-$('rCopy').addEventListener('click',()=>WM.share({title:'Who ends up richer?',grid:res.slice(),big:score.toLocaleString('en-US'),sub:`out of ${TOT.toLocaleString('en-US')} points`,tag:rank(score),av:'you',
+$('rCopy').addEventListener('click',()=>WM.share({title:'Who Ends Up Richer?',grid:res.slice(),big:score.toLocaleString('en-US'),sub:`out of ${TOT.toLocaleString('en-US')} points`,tag:rank(score),av:'you',
   text:`I scored ${score.toLocaleString('en-US')}/${TOT.toLocaleString('en-US')} on "Who Ends Up Richer?" ${res.map(x=>({ok:'🟩',mid:'🟨',bad:'🟥'})[x]).join('')}\n${rank(score)}. Beat that 👇`,hash:'richer'}));
 
 /* ---------- Planner ---------- */
@@ -270,7 +270,7 @@ function chart(){
 new ResizeObserver(chart).observe($('pChart'));
 function calc(){
   const G=Math.max(0,+$('gAmt').value||0),B0=Math.max(0,+$('gNow').value||0),d=Math.max(0,+$('gMo').value||0),apr=Math.max(0,+$('gApr').value||0),T=Math.max(1,Math.round(+$('gBy').value||12));
-  const r=apr/1200,name=$('gName').value.trim()||'your goal';
+  const r=Math.pow(1+apr/100,1/12)-1,name=$("gName").value.trim()||'your goal';
   st.set('fpov-plan',fields.map(f=>$(f).value));
   let b=B0,n=0,put=0;series=[B0];
   while(b<G&&n<600){b=b*(1+r)+d;put+=d;n++;series.push(b)}

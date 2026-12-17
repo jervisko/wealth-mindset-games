@@ -1,4 +1,4 @@
-/* ---------- Daily challenge ---------- */
+/* ---------- Daily Challenge ---------- */
 {
 const {$,st,confetti}=WM;
 const EPOCH=new Date(2026,11,13);
@@ -22,8 +22,8 @@ function startPlay(){
 }
 function showQ(){
   const box=$('dailyBox'),q=play.qs[play.i];
-  box.innerHTML=`<div class="dnum">Daily challenge #${dayNum()} · Question ${play.i+1} of 3</div>
-    <div class="dgrid sm">${[0,1,2].map(k=>`<i class="${play.res[k]||(k===play.i?'cur':'')}"></i>`).join('')}</div>
+  box.innerHTML=`<div class="dnum">Daily Challenge #${dayNum()} · Question ${play.i+1} of 3</div>
+    <div class="dgrid sm">${[0,1,2].map(k=>`<i class="${play.res[k]||(k===play.i?'cur':'')}">${play.res[k]||k===play.i?'':'?'}</i>`).join('')}</div>
     <p class="dq">${q.s}</p>
     <div class="dopts">${q.o.map((o,j)=>`<button class="dopt" data-j="${j}"><span>${o.t}</span></button>`).join('')}</div>
     <div id="dAfter"></div>`;
@@ -57,7 +57,7 @@ function finish({score,tot,res}){
   if(score/tot>=.6)setTimeout(()=>confetti(180),250);
 }
 
-const shareObj=(h,streak)=>({title:`Daily challenge #${h.n}`,grid:h.g,big:h.s.toLocaleString('en-US'),sub:`out of ${h.t.toLocaleString('en-US')} points`,tag:streak>1?`${streak}-day streak`:'Day one',av:'you',
+const shareObj=(h,streak)=>({title:`Daily Challenge #${h.n}`,grid:h.g,big:h.s.toLocaleString('en-US'),sub:`out of ${h.t.toLocaleString('en-US')} points`,tag:streak>1?`${streak}-day streak`:'Day one',av:'you',
   text:`Wealth Mindset Daily #${h.n}\n${WM.emoji(h.g)}  ${h.s.toLocaleString('en-US')}/${h.t.toLocaleString('en-US')}${streak>1?`\n🔥 ${streak}-day streak`:''}\nCan you beat me?`,hash:'daily'});
 
 function countdown(){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);let s=Math.max(0,Math.floor((t-n)/1000));
@@ -71,7 +71,7 @@ function render(){
   const d=load(),k=dkey(),h=d.hist[k],num=dayNum(),sk=liveStreak(d);
   const box=$('dailyBox');
   if(h){
-    box.innerHTML=`<div class="dnum">Daily challenge #${num}</div>
+    box.innerHTML=`<div class="dnum">Daily Challenge #${num}</div>
       <div class="dgrid">${h.g.map(r=>`<i class="${r}"></i>`).join('')}</div>
       <div class="dscore">${h.s.toLocaleString('en-US')}<small>/${h.t.toLocaleString('en-US')}</small></div>
       <div class="dflame">${sk>1?`🔥 ${sk}-day streak`:'Streak started. Come back tomorrow!'}</div>
@@ -81,8 +81,8 @@ function render(){
       <p class="dmore">Can't wait? <a href="#richer">Play unlimited rounds</a> or <a href="#life">play the Life Simulator</a>.</p>`;
     $('dShare').addEventListener('click',()=>WM.share(shareObj(h,sk)));
   }else{
-    box.innerHTML=`<div class="dnum">Daily challenge #${num}</div>
-      <div class="dgrid"><i></i><i></i><i></i></div>
+    box.innerHTML=`<div class="dnum">Daily Challenge #${num}</div>
+      <div class="dgrid"><i>?</i><i>?</i><i>?</i></div>
       <h3 class="dh">Three real-life money decisions. Same ones for everyone today. One shot.</h3>
       <p class="dsub">${sk>0?`🔥 You're on a ${sk}-day streak. Play today to keep it alive.`:'Play every day to build a streak.'}</p>
       <button class="btn big" id="dPlay">Play today's challenge</button>
@@ -93,7 +93,7 @@ function render(){
 }
 function banner(){
   const d=load(),h=d.hist[dkey()],sk=liveStreak(d),el=$('dailyBanner');if(!el)return;
-  el.innerHTML=`<div class="db-l"><span class="db-k">Daily challenge #${dayNum()}</span><b>${h?`Done: ${h.s.toLocaleString('en-US')} pts ${WM.emoji(h.g)}`:'Today\'s challenge is live'}</b><span>${sk>0?`🔥 ${sk}-day streak`:'Start a streak today'}</span></div><span class="btn">${h?'See result':'Play'}</span>`;
+  el.innerHTML=`<div class="db-l"><span class="db-k">Daily Challenge #${dayNum()}</span><b>${h?`Done: ${h.s.toLocaleString('en-US')} pts ${WM.emoji(h.g)}`:'Today\'s challenge is live'}</b><span>${sk>0?`🔥 ${sk}-day streak`:'Start a streak today'}</span></div><span class="btn">${h?'See result':'Play'}</span>`;
 }
 setInterval(()=>{const c=$('dCd');if(c)c.textContent=countdown();if(document.visibilityState==='visible'&&load().last!==dkey()&&$('dailyBox').querySelector('#dShare')&&!load().hist[dkey()])render()},1000);
 WM.daily={today,finish,render,status(){const d=load(),h=d.hist[dkey()];return{num:dayNum(),played:!!h,score:h?h.s:0,grid:h?h.g:[],streak:liveStreak(d),countdown:countdown()}}};

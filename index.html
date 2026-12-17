@@ -41,6 +41,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .btn.lite{background:var(--cream);color:var(--navy);box-shadow:0 5px 0 #b9ad96}
 .btn:disabled{background:#3a4a6e;color:#b9c0d4;box-shadow:none;cursor:not-allowed}
 .view[hidden]{display:none}
+html{scroll-padding-top:80px}
+#rbox,#lifeRoot,#dailyBox,.arena,.result,.lcard,.lend{scroll-margin-top:84px}
+@media(hover:none){.dopt:hover:not(:disabled){border-color:#f0d2a6!important}.pc:hover,.tile:hover,.lchar:hover,.nv:hover{transform:none!important}.lch button:hover{background:#fff3e0!important}}
 .topbar{background:var(--navy);color:var(--cream);position:sticky;top:0;z-index:20;border-bottom:1px solid #2c3b5e}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px}
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--cream);text-decoration:none;font-weight:800;min-height:44px;padding:0 14px 0 10px;border-radius:12px;background:var(--navy2)}
@@ -187,19 +190,19 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     <div class="tgrid">
       <a class="tile" href="#richer">
         <div class="art" style="background:#ff8a1f" id="tArt1"><span class="badge">Quick game · 2 min</span></div>
-        <div class="tx"><h3>Who ends up richer?</h3><p>Two people, two money choices. Pick the winner, guess the gap, watch the money race.</p><span class="go">Play</span></div>
+        <div class="tx"><h3>Who Ends Up Richer?</h3><p>Two people, two money choices. Pick the winner, guess the gap, watch the money race.</p><span class="go">Play</span></div>
       </a>
       <a class="tile" href="#planner">
         <div class="art" style="background:#2bb673">
           <svg viewBox="0 0 200 140" aria-hidden="true"><rect x="10" y="10" width="180" height="120" rx="14" fill="#fff"/><line x1="24" y1="40" x2="176" y2="40" stroke="#e07800" stroke-width="3" stroke-dasharray="7 6"/><text x="176" y="32" text-anchor="end" font-size="12" font-weight="800" fill="#e07800">GOAL</text><polygon points="24,116 60,104 96,88 132,66 168,42 168,116" fill="#2bb673" opacity=".25"/><polyline points="24,116 60,104 96,88 132,66 168,42" fill="none" stroke="#2bb673" stroke-width="4" stroke-linejoin="round"/><circle cx="168" cy="42" r="7" fill="#f7f0e4" stroke="#2bb673" stroke-width="3"/></svg>
         </div>
-        <div class="tx"><h3>Savings planner</h3><p>Set a goal and see exactly when you'll hit it, and what it takes to get there faster.</p><span class="go">Plan</span></div>
+        <div class="tx"><h3>Savings Planner</h3><p>Set a goal and see exactly when you'll hit it, and what it takes to get there faster.</p><span class="go">Plan</span></div>
       </a>
       <a class="tile" href="#need-or-want">
         <div class="art" style="background:#d62828">
           <svg viewBox="0 0 200 140" aria-hidden="true"><rect x="52" y="26" width="104" height="96" rx="12" fill="#f7f0e4" opacity=".55" transform="rotate(-8 104 74)"/><rect x="48" y="20" width="104" height="96" rx="12" fill="#f7f0e4" transform="rotate(7 100 68)"/><text x="100" y="72" text-anchor="middle" font-size="16" font-weight="900" fill="#14213d" transform="rotate(7 100 68)">Daily latte</text><g transform="rotate(-12 80 40)"><rect x="50" y="28" width="62" height="24" rx="5" fill="#f7f0e4" stroke="#2b7a5b" stroke-width="3"/><text x="81" y="45" text-anchor="middle" font-size="13" font-weight="900" fill="#2b7a5b">NEED?</text></g><g transform="rotate(12 130 100)"><rect x="100" y="88" width="64" height="24" rx="5" fill="#f7f0e4" stroke="#d62828" stroke-width="3"/><text x="132" y="105" text-anchor="middle" font-size="13" font-weight="900" fill="#d62828">WANT?</text></g></svg>
         </div>
-        <div class="tx"><h3>Need or want?</h3><p>60 seconds on the clock. Swipe each expense and build your streak.</p><span class="go">Swipe</span></div>
+        <div class="tx"><h3>Need or Want?</h3><p>60 seconds on the clock. Swipe each expense and build your streak.</p><span class="go">Swipe</span></div>
       </a>
     </div>
   </div>
@@ -227,8 +230,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .rsrc{font-size:14px;color:#b9c0d4;margin-bottom:14px}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
 @media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.duo .vs{display:none}}
-.pc{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;background:var(--cream);color:var(--navy);border:4px solid var(--cream);border-radius:20px;padding:12px 12px 14px;font-weight:500;transition:transform .15s,border-color .15s,box-shadow .15s;animation:pop .45s both}
-.pc:nth-child(3){animation-delay:.08s}
+.pc{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;background:var(--cream);color:var(--navy);border:4px solid var(--cream);border-radius:20px;padding:12px 12px 14px;font-weight:500;transition:transform .15s,border-color .15s,box-shadow .15s;animation:pop .3s both}
+.pc:nth-child(3){animation-delay:.05s}
 .pc:hover{transform:translateY(-3px)}
 .pc svg{width:96px;height:96px}
 .pc .nm{font-size:20px;font-weight:900;margin:2px 0 6px}
@@ -272,12 +275,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
 </style>
 <div class="view" data-v="richer" hidden>
-<div class="topbar"><div class="wrap"><a class="back" href="#">← Home</a><nav class="tnav"><a href="#life">Life sim</a><a href="#daily">Daily</a><a href="#richer">Richer?</a><a href="#planner">Planner</a><a href="#need-or-want">Need or want?</a></nav></div></div>
+<div class="topbar"><div class="wrap"><a class="back" href="#">← Home</a><nav class="tnav"><a href="#life">Life sim</a><a href="#daily">Daily</a><a href="#richer">Richer?</a><a href="#planner">Planner</a><a href="#need-or-want">Need or Want?</a></nav></div></div>
 <section id="v-richer">
   <div class="wrap">
     <div class="rhead">
       <div>
-        <h2 id="rHeadT">Who ends up richer?</h2>
+        <h2 id="rHeadT">Who Ends Up Richer?</h2>
         <p id="rHeadP">Pick the winner for 100 points. Guess how much richer they end up for up to 400 more. New numbers every game.</p>
       </div>
     </div>
@@ -320,13 +323,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </div>
 <canvas id="confetti"></canvas>
 <div class="view" data-v="daily" hidden>
-<div class="topbar"><div class="wrap"><a class="back" href="#">← Home</a><nav class="tnav"><a href="#life">Life sim</a><a href="#daily">Daily</a><a href="#richer">Richer?</a><a href="#planner">Planner</a><a href="#need-or-want">Need or want?</a></nav></div></div>
+<div class="topbar"><div class="wrap"><a class="back" href="#">← Home</a><nav class="tnav"><a href="#life">Life sim</a><a href="#daily">Daily</a><a href="#richer">Richer?</a><a href="#planner">Planner</a><a href="#need-or-want">Need or Want?</a></nav></div></div>
 <style>
 #v-daily{background:var(--yel);color:#2b1300;padding:34px 0 48px;min-height:calc(100vh - 60px)}
 .dbox{max-width:560px;margin:0 auto;background:#fff;border-radius:24px;padding:26px 22px;text-align:center;box-shadow:0 10px 0 #d99a1f}
 .dnum{font-weight:800;color:var(--red);font-size:15px;letter-spacing:.02em}
 .dgrid{display:flex;justify-content:center;gap:12px;margin:16px 0}
-.dgrid i{width:64px;height:64px;border-radius:14px;background:#f3dfc0;animation:pop .4s both}
+.dgrid i{width:64px;height:64px;border-radius:14px;background:#f3dfc0;animation:pop .4s both;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:28px;color:#c99a62}
+.dgrid i.ok,.dgrid i.mid,.dgrid i.bad,.dgrid i.cur{color:transparent}
 .dgrid i:nth-child(2){animation-delay:.1s}.dgrid i:nth-child(3){animation-delay:.2s}
 .dgrid i.ok{background:#2bb673}.dgrid i.mid{background:#f2b134}.dgrid i.bad{background:#d62828}
 .dh{font-size:clamp(22px,4.5vw,28px);margin:4px 0 8px}
@@ -356,14 +360,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .dmore{margin-top:16px;color:#5a3a1a}.dmore a{color:#2b1300;font-weight:800}
 </style>
 <section id="v-daily"><div class="wrap">
-  <h2 style="font-size:clamp(30px,5.5vw,44px);margin-bottom:6px">Daily challenge</h2>
+  <h2 style="font-size:clamp(30px,5.5vw,44px);margin-bottom:6px">Daily Challenge</h2>
   <p style="margin:0 0 18px;color:#4a2508;max-width:58ch">A new challenge every day at midnight. Three real-life money decisions, four choices each, and the same questions for everyone. Keep your streak alive.</p>
   <div class="dbox" id="dailyBox"></div>
 </div></section>
 </div>
 
 <div class="view" data-v="life" hidden>
-<div class="topbar"><div class="wrap"><a class="back" href="#">← Home</a><nav class="tnav"><a href="#life">Life sim</a><a href="#daily">Daily</a><a href="#richer">Richer?</a><a href="#planner">Planner</a><a href="#need-or-want">Need or want?</a></nav></div></div>
+<div class="topbar"><div class="wrap"><a class="back" href="#">← Home</a><nav class="tnav"><a href="#life">Life sim</a><a href="#daily">Daily</a><a href="#richer">Richer?</a><a href="#planner">Planner</a><a href="#need-or-want">Need or Want?</a></nav></div></div>
 <style>
 #v-life{background:var(--yel);color:#2b1300;padding:30px 0 48px;min-height:calc(100vh - 60px)}
 #lifeRoot{max-width:900px;margin:0 auto}
@@ -424,7 +428,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .lrival{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--peach);border-radius:14px;padding:6px 10px;margin:4px 0 2px}
 .lr-av svg{width:44px;height:44px}.lr-tx span{display:block;font-size:12px;color:#7a4a1c;line-height:1.25}.lr-tx b{font-size:17px;font-variant-numeric:tabular-nums}
 #lRVd{font-style:normal;font-weight:800;font-size:13px;border-radius:999px;padding:4px 10px;white-space:nowrap}
-#lRVd.up{background:#2bb673;color:#fff}#lRVd.dn{background:var(--red);color:#fff}
+#lRVd.up{background:#2bb673;color:#fff}#lRVd.dn{background:var(--red);color:#fff}#lRVd.tie{background:#2b1300;color:#fff}
+.lchart-note{font-size:13px;color:#7a4a1c;margin:8px 0 2px}.lchart-note[hidden]{display:none}.lchart[hidden]{display:none}
 @media(max-width:420px){.lrival{grid-template-columns:40px minmax(0,1fr)}#lRVd{grid-column:1/-1;justify-self:start}}
 .lrv-pick{margin:-4px 0 6px!important;color:#f3d2a6!important;font-size:15px}.lrv-pick b{color:#fff3e0}
 .lvs{border-radius:18px;padding:14px;margin:16px auto;max-width:560px;animation:pop .5s both}
@@ -462,6 +467,19 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .lres{font-size:18px;color:#fff3e0!important}
 .lchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}.lchips span{border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;animation:pop .4s both}
 .lchips .up{background:#2bb673;color:#fff}.lchips .dn{background:var(--red);color:#fff}
+.lchips .nt{background:#f3e3cc;color:#5a3a1c}.lchips.imp{margin:8px 0 6px}.lchips.imp span{font-size:13px;padding:5px 10px}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}.lcard.shake,#lCard.shake{animation:shake .55s both}
+.lpay{margin:12px 0 4px}.lpay-h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;margin-bottom:6px}.lpay-h .up{color:#1f8a57;font-weight:800}.lpay-h .dn{color:var(--red);font-weight:800}
+.lpay-bar{position:relative;display:flex;height:18px;border-radius:9px;overflow:hidden;background:#f3e3cc}.lpay-bar i{display:block;height:100%;transition:width .5s}
+.lpay-pay{position:absolute;top:-3px;bottom:-3px;width:2px;background:#2b1300}
+.p-tx{background:#9a8a7a}.p-iv{background:#2bb673}.p-hs{background:#f28c28}.p-bl{background:#c0392b}.p-lv{background:#f2b134}.p-lo{background:#bfe9d3}.p-sh{background:repeating-linear-gradient(45deg,#d62828 0 6px,#f6a5a5 6px 12px)}
+.lpay-k{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#6a4a2c;margin-top:6px}.lpay-k i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.lsnap{display:flex;gap:10px;margin:10px 0 2px}.lsnap div{flex:1;display:flex;align-items:center;gap:6px;background:#fff8ec;border:2px solid #f0d2a6;border-radius:12px;padding:5px 8px;font-size:12px;font-weight:700;color:#5a3a1c;min-width:0}.lsnap svg{width:30px;height:30px;flex:none}.lsnap span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lpinpt{cursor:pointer;stroke:#fff;stroke-width:2}.lpinpt.good{fill:#2b7a5b}.lpinpt.bad{fill:var(--red)}.lpinpt:focus{outline:none;stroke:#2b1300}
+.lpin{font-size:13px;font-weight:700;color:#5a3a1c;background:#fff3e0;border-radius:10px;padding:6px 10px;margin:4px 0 0}.lpin[hidden]{display:none}
+.lwhat{background:#fff8ec;border:3px solid #f0d2a6;border-radius:18px;padding:14px 16px;margin:16px 0;text-align:left}.lwhat h4{margin:0 0 6px;font-size:18px}.lendc{display:block;width:100%;height:170px}
+.lwi{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;margin:6px 0}.lwi input{flex:1;accent-color:#2bb673}.lwi b{min-width:36px;text-align:right}.lwhat p{margin:6px 0 0;font-size:14px}
+@media(max-width:520px){.lsnap div{flex-direction:column;text-align:center;gap:2px;padding:6px 4px}.lsnap span{white-space:normal;font-size:11px;line-height:1.2}}
 .lend{background:#fff;border-radius:24px;padding:22px;text-align:center;box-shadow:0 10px 0 #d99a1f}
 .lend-av svg{width:130px;height:130px;animation:bob 2.6s ease-in-out infinite}
 .lend h3{font-size:clamp(28px,5.5vw,40px);margin:4px 0}
@@ -531,10 +549,10 @@ input[type=number],input[type=text]{width:100%;min-height:46px;font-size:16px;pa
 @media(max-width:480px){.stats{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="view" data-v="planner" hidden>
-<div class="topbar"><div class="wrap"><a class="back" href="#">← Home</a><nav class="tnav"><a href="#life">Life sim</a><a href="#daily">Daily</a><a href="#richer">Richer?</a><a href="#planner">Planner</a><a href="#need-or-want">Need or want?</a></nav></div></div>
+<div class="topbar"><div class="wrap"><a class="back" href="#">← Home</a><nav class="tnav"><a href="#life">Life sim</a><a href="#daily">Daily</a><a href="#richer">Richer?</a><a href="#planner">Planner</a><a href="#need-or-want">Need or Want?</a></nav></div></div>
 <section id="v-planner">
   <div class="wrap">
-    <h2>Savings goal planner</h2>
+    <h2>Savings Goal Planner</h2>
     <p style="margin:0;max-width:60ch;color:var(--muted)">Pick a preset or type your own numbers and watch the chart move. Your inputs stay on this device.</p>
     <div class="grid">
       <div class="box">
@@ -622,10 +640,10 @@ input[type=number],input[type=text]{width:100%;min-height:46px;font-size:16px;pa
 #nwNum.hot{color:var(--red)!important;animation:pop .5s infinite alternate}
 </style>
 <div class="view" data-v="need-or-want" hidden>
-<div class="topbar"><div class="wrap"><a class="back" href="#">← Home</a><nav class="tnav"><a href="#life">Life sim</a><a href="#daily">Daily</a><a href="#richer">Richer?</a><a href="#planner">Planner</a><a href="#need-or-want">Need or want?</a></nav></div></div>
+<div class="topbar"><div class="wrap"><a class="back" href="#">← Home</a><nav class="tnav"><a href="#life">Life sim</a><a href="#daily">Daily</a><a href="#richer">Richer?</a><a href="#planner">Planner</a><a href="#need-or-want">Need or Want?</a></nav></div></div>
 <section id="v-needs">
   <div class="wrap">
-    <h2>Need or want?</h2>
+    <h2>Need or Want?</h2>
     <p class="lead">Every purchase comes with a real situation. Swipe left for need, right for want, or tap the buttons. Learn mode explains every card. Speed mode gives you 60 seconds: +10 for each right answer, double points on a 5-card streak, and −5 for a wrong guess.</p>
     <div class="arena">
       <div id="startV">
@@ -662,7 +680,7 @@ footer a{color:var(--gold);font-weight:800}
 <footer>
   <div class="wrap">
     <div><strong>Like this?</strong> More POV money stories on <a href="https://www.youtube.com/@WealthMindsetPOVUS">Wealth Mindset POV</a>. Subscribe so you don't miss the next one.</div>
-    <div class="small" style="color:#ffe1e1">For learning only. Not financial advice. <a href="about.html">About</a> · <a href="methodology.html">How the numbers work</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></div>
+    <div class="small" style="color:#ffe1e1">For learning only. Not financial advice. <a href="/">Games</a> · <a href="about.html">About</a> · <a href="methodology.html">How the numbers work</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></div>
   </div>
 </footer>
 
@@ -690,7 +708,7 @@ footer a{color:var(--gold);font-weight:800}
 .dots i{background:#f3dfc0}.dots i.cur{background:#2b1300}
 .sc b{color:var(--red)}
 .rsrc{color:var(--sub)}
-.pc{background:var(--peach);border-color:var(--peach);color:#2b1300}
+.pc{background:#fff8ec;border-color:#efc98e;color:#2b1300;box-shadow:0 4px 0 #e3b26a}
 .pc li{border-top-color:#ecd3ad}
 .pc.sel{border-color:var(--sun);box-shadow:0 0 0 4px var(--sun)}
 .guess,.reveal{background:var(--peach)}

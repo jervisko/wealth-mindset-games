@@ -1,7 +1,7 @@
 /* ---------- Router ---------- */
 {
 const names=['home','life','daily','richer','planner','need-or-want'];
-const titles={home:'Wealth Mindset POV games',life:'Life Simulator | Wealth Mindset POV',daily:'Daily challenge | Wealth Mindset POV',richer:'Who ends up richer? | Wealth Mindset POV',planner:'Savings planner | Wealth Mindset POV','need-or-want':'Need or want? | Wealth Mindset POV'};
+const titles={home:'Wealth Mindset POV games',life:'Life Simulator | Wealth Mindset POV',daily:'Daily Challenge | Wealth Mindset POV',richer:'Who Ends Up Richer? | Wealth Mindset POV',planner:'Savings Planner | Wealth Mindset POV','need-or-want':'Need or Want? | Wealth Mindset POV'};
 let last=null;
 function route(){
   let h=location.hash.replace('#','');if(!names.includes(h))h='home';
