@@ -80,6 +80,11 @@ const m=n=>'$'+n.toLocaleString('en-US');
 const W='https://www.youtube.com/watch?v=';
 const mid=n=>n.startsWith('You')?'y'+n.slice(1):n;
 const gens=[
+ ()=>{const S=rnd(52,70,2),a=rnd(300,550,50),x=rnd(100,450,50),b=a+x,d=rnd(4,8),Y=rnd(18,25);return{
+  t:`Old money habits vs the rich look, ${Y} years later.`,src:'You Started Living Like Old Money',v:'My5RsaCoCd8',
+  a:{n:'You',av:'you',f:[`Earns $${S}K a year`,'Keeps the old car and owes nothing',`Invests ${m(a)} a month from day one`]},
+  b:{n:'Alex',av:'alex',f:[`Earns $${S}K a year`,`Buys the look on credit, then takes ${d} years to pay it off`,`Invests ${m(b)} a month after that`]},
+  sa:fvS(a,Y),sb:flat(0,d).concat(fvS(b,Y-d).slice(1)),l:w=>w==='a'?`Alex invested ${m(x)} more a month and still fell short. Those ${d} years of paying for the look were ${d} years of growth you got and Alex missed.`:`Alex caught up by investing ${m(x)} more a month. Clearing debt and then going big can work, but it took a much larger bite of the same paycheck.`}},
  ()=>{const a=rnd(200,500,50),x=rnd(150,500,50),b=a+x,sp=rnd(20,60,5),Y=rnd(12,25);return{
   t:`Both just hit their first $100K. ${Y} years later.`,src:'POV: You Reached Your First $100,000',v:'pldL21y49h4',
   a:{n:'You',av:'you',f:['Leaves the full $100K invested',`Adds ${m(a)} a month`,'Never touches it, even in a crash']},
