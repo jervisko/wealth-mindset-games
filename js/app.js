@@ -80,6 +80,11 @@ const m=n=>'$'+n.toLocaleString('en-US');
 const W='https://www.youtube.com/watch?v=';
 const mid=n=>n.startsWith('You')?'y'+n.slice(1):n;
 const gens=[
+ ()=>{const a=rnd(300,700,50),x=rnd(0,300,50),b=a+x,h=rnd(50,200,25),e=rnd(2,4),L=rnd(5000,15000,1000),Y=rnd(15,25),n=Math.floor(Y/e),r=8/1200,sb=[0];let v=0;for(let y=1;y<=Y;y++){for(let i=0;i<12;i++)v=v*(1+r)+b;if(y%e===0)v=Math.max(0,v-L);sb.push(v)}return{
+  t:`One always says yes, one learns to say no. ${Y} years later.`,src:'POV: You Were Everyone’s Financial Backup Plan',v:'8sMpMtEAf9A',
+  a:{n:'You',av:'you',f:['Builds an emergency fund first',`Invests ${m(a)} a month, no matter who asks`,`Helps family with a set ${m(h)} a month, then says no`]},
+  b:{n:'Jordan',av:'jordan',f:[x?`Invests ${m(b)} a month`:`Also invests ${m(b)} a month`,`Covers a family emergency every ${e} years`,`Pulls ${k(L)} out of savings each time`]},
+  sa:fvS(a,Y),sb,l:w=>w==='a'?`Jordan paid for ${n} family emergencies out of savings. Each ${k(L)} pulled out also lost all the growth it would have made.`:`Jordan's extra ${m(x)} a month covered the family bills this time. One more emergency could flip it, so build your own safety net first.`}},
  ()=>{const a=rnd(200,500,50),x=rnd(150,500,50),b=a+x,sp=rnd(20,60,5),Y=rnd(12,25);return{
   t:`Both just hit their first $100K. ${Y} years later.`,src:'POV: You Reached Your First $100,000',v:'pldL21y49h4',
   a:{n:'You',av:'you',f:['Leaves the full $100K invested',`Adds ${m(a)} a month`,'Never touches it, even in a crash']},
