@@ -80,6 +80,11 @@ const m=n=>'$'+n.toLocaleString('en-US');
 const W='https://www.youtube.com/watch?v=';
 const mid=n=>n.startsWith('You')?'y'+n.slice(1):n;
 const gens=[
+ ()=>{const S=rnd(50,90,5)*1000,M=rnd(3,6),p=M+rnd(0,1),C=rnd(10,15),D=rnd(3,8),q=rnd(14,20),Y=rnd(15,25),yr=(r,b)=>fvS(S*(r+Math.min(r,M))/1200,1,8,b)[1],sa=[0],sb=[0];for(let y=0;y<Y;y++){sa.push(yr(Math.min(p+y,C),sa[y]));sb.push(y<D?0:yr(q,sb[y]))}return{
+  t:`Same boss, same ${k(S)} salary. ${Y} years later.`,src:"POV: Your Boss Threatened to Fire You",v:'hIAG0-HbG78',
+  a:{n:'You',av:'you',f:[`Puts ${p}% of pay in the 401(k) from day one`,`Gets the full ${M}% company match`,`Raises it 1% a year, up to ${C}%`]},
+  b:{n:'Your coworker',av:'coworker',f:[`Skips the 401(k) for the first ${D} years`,`Then jumps straight to ${q}% of pay`,`Gets the ${M}% match once enrolled`]},
+  sa,sb,l:w=>w==='a'?`Starting small and adding 1% a year beat waiting for the right time. Those first ${D} years of free match money kept growing the whole way.`:`Your coworker's bigger contributions caught up this time. But ${D} years of missed match money is something nobody gets back.`}},
  ()=>{const a=rnd(200,500,50),x=rnd(150,500,50),b=a+x,sp=rnd(20,60,5),Y=rnd(12,25);return{
   t:`Both just hit their first $100K. ${Y} years later.`,src:'POV: You Reached Your First $100,000',v:'pldL21y49h4',
   a:{n:'You',av:'you',f:['Leaves the full $100K invested',`Adds ${m(a)} a month`,'Never touches it, even in a crash']},
