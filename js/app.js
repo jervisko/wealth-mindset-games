@@ -80,6 +80,11 @@ const m=n=>'$'+n.toLocaleString('en-US');
 const W='https://www.youtube.com/watch?v=';
 const mid=n=>n.startsWith('You')?'y'+n.slice(1):n;
 const gens=[
+ ()=>{const sa=rnd(48,68,2),pa=rnd(12,20,1),sb=rnd(95,150,5),pb=rnd(6,14,1),L=rnd(3,9),Y=rnd(18,25),a=Math.round(sa*pa*1000/1200),b=Math.round(sb*pb*1000/1200);return{
+  t:`Your family thinks you're the broke one. ${Y} years later.`,src:"POV: Your Family Finds Out You're Rich",v:'0XJN5sQp2po',
+  a:{n:'You',av:'you',f:[`Earns ${k(sa*1000)} a year as a teacher`,`Puts ${pa}% in a 403(b) and Roth IRA from day one`,'Drives the same old car for years']},
+  b:{n:'Your cousin',av:'cousin',f:[`Earns ${k(sb*1000)} a year in sales`,'New SUV, big house, flashy holidays',`Starts investing ${pb}% only in year ${L+1}`]},
+  sa:fvS(a,Y),sb:Array(L).fill(0).concat(fvS(b,Y-L)),l:w=>w==='a'?`Your cousin earned about ${Math.round(sb/sa*10)/10}x more and still ended up behind. Starting early and living below your means beat a bigger paycheck.`:`A paycheck ${Math.round(sb/sa*10)/10}x bigger won this time, even after a ${L} year late start. Still, you came close on a much smaller salary and never stretched to look rich.`}},
  ()=>{const a=rnd(200,500,50),x=rnd(150,500,50),b=a+x,sp=rnd(20,60,5),Y=rnd(12,25);return{
   t:`Both just hit their first $100K. ${Y} years later.`,src:'POV: You Reached Your First $100,000',v:'pldL21y49h4',
   a:{n:'You',av:'you',f:['Leaves the full $100K invested',`Adds ${m(a)} a month`,'Never touches it, even in a crash']},
