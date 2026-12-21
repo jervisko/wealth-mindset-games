@@ -80,6 +80,11 @@ const m=n=>'$'+n.toLocaleString('en-US');
 const W='https://www.youtube.com/watch?v=';
 const mid=n=>n.startsWith('You')?'y'+n.slice(1):n;
 const gens=[
+ ()=>{const E=rnd(40000,70000,5000),P=E*25,n=rnd(3,8),wk=rnd(3,6),c=rnd(1500,3000,250),x=rnd(20000,40000,5000),Y=rnd(15,22),a1=fvS(-E/24,n,8,P),b1=fvS(c,wk,8,P);return{
+  t:`Both hit 25x their spending at 40. ${Y} years later.`,src:'POV: You Retired at 40',v:'RH9n4QjkzOM',
+  a:{n:'You',av:'you',f:[`Retires at 40 with ${short(P)}`,`Part-time work covers half of the ${k(E)} a year for ${n} years`,`Then lives on ${k(E)} a year from investments`]},
+  b:{n:'Jordan',av:'jordan',f:[`Also has ${short(P)} at 40 but keeps working ${wk} more years`,`Invests ${m(c)} a month until then`,`Retires and spends ${k(E+x)} a year, because why not`]},
+  sa:a1.concat(fvS(-E/12,Y-n,8,a1[n]).slice(1)),sb:b1.concat(fvS(-(E+x)/12,Y-wk,8,b1[wk]).slice(1)),l:w=>w==='a'?`You stopped working first and still came out ahead. A little flexibility early on, and keeping spending steady, beat working longer and spending more.`:`Jordan's extra working years paid off this time. But you got years of free time back. Early retirement is about choosing time, not just the biggest number.`}},
  ()=>{const a=rnd(200,500,50),x=rnd(150,500,50),b=a+x,sp=rnd(20,60,5),Y=rnd(12,25);return{
   t:`Both just hit their first $100K. ${Y} years later.`,src:'POV: You Reached Your First $100,000',v:'pldL21y49h4',
   a:{n:'You',av:'you',f:['Leaves the full $100K invested',`Adds ${m(a)} a month`,'Never touches it, even in a crash']},
