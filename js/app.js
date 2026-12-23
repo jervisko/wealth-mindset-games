@@ -80,6 +80,11 @@ const m=n=>'$'+n.toLocaleString('en-US');
 const W='https://www.youtube.com/watch?v=';
 const mid=n=>n.startsWith('You')?'y'+n.slice(1):n;
 const gens=[
+ ()=>{const p=rnd(375,525,25),rep=rnd(60,180,20),a=p-rep,u=rnd(3,6),b=rnd(50,350,25),Y=rnd(15,25);return{
+  t:`Both 35. One buys their last car. ${Y} years later.`,src:'POV: You Bought Your Last Car at 35',v:'KY6d-uNegoA',
+  a:{n:'You',av:'you',f:['Pays cash for a used car at 35',`Spends about ${m(rep)} a month on repairs`,`Invests ${m(a)} a month instead of a car payment`]},
+  b:{n:'Marcus',av:'marcus',f:[`Trades up to a newer car every ${u} years`,`Always has a ${m(p)} a month payment`,`Invests ${m(b)} a month`]},
+  sa:fvS(a,Y),sb:fvS(b,Y),l:w=>w==='a'?`Marcus never missed a payment. You just sent that money to your investments instead of a dealership, and even after repairs it added up.`:`Marcus out-invested you by ${m(b-a)} a month this time, so he won. An old car only pays off if it stays cheap to run.`}},
  ()=>{const a=rnd(200,500,50),x=rnd(150,500,50),b=a+x,sp=rnd(20,60,5),Y=rnd(12,25);return{
   t:`Both just hit their first $100K. ${Y} years later.`,src:'POV: You Reached Your First $100,000',v:'pldL21y49h4',
   a:{n:'You',av:'you',f:['Leaves the full $100K invested',`Adds ${m(a)} a month`,'Never touches it, even in a crash']},
