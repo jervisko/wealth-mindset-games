@@ -80,6 +80,11 @@ const m=n=>'$'+n.toLocaleString('en-US');
 const W='https://www.youtube.com/watch?v=';
 const mid=n=>n.startsWith('You')?'y'+n.slice(1):n;
 const gens=[
+ ()=>{const E=rnd(1500,3000,250),E2=rnd(1500,4000,500),F=Math.max(E,E2)+rnd(500,2000,500),p=rnd(300,700,50),apr=rnd(22,29),Y=rnd(10,20),x=rnd(1,3),d=rnd(3,Math.min(8,Y-3)),sa=[F-E],sb=[F-E];let c=F-E,s=0,i=F,dt=E;for(let t=1;t<=Y*12;t++){if(t===d*12){c-=E2;dt+=E2}c*=1+4/1200;s*=1+8/1200;const top=Math.min(p,F-c);c+=top;s+=p-top;dt*=1+apr/1200;const pay=Math.min(dt,Math.max(35,dt*(apr/1200+x/100)));dt-=pay;i=i*(1+8/1200)+p-pay;if(t%12===0){sa.push(c+s);sb.push(i-dt)}}return{
+  t:`Same two surprise bills. ${Y} years later.`,src:'POV: You Have $0 in Savings',v:'h4FA-we6Buw',
+  a:{n:'You',av:'you',f:[`Keeps ${k(F)} cash for emergencies`,`Covers a ${m(E)} repair and a ${m(E2)} bill in year ${d}`,`Refills it, then invests ${m(p)} a month`]},
+  b:{n:'Jordan',av:'jordan',f:[`No cash cushion, all ${k(F)} is invested`,`Puts both bills on a ${apr}% credit card`,x===1?'Pays only the minimum, invests the rest':'Pays a bit over the minimum, invests the rest']},
+  sa,sb,l:w=>w==='a'?`Same bills, same savings. Jordan's card charged ${apr}% while the market paid about 8%${x===1?', and minimum payments dragged it out for years':''}. Your cushion meant each emergency cost only what it cost.`:`Jordan came out ahead this time, but only just. Paying ${apr}% on a card is a bet that nothing else goes wrong. Your cushion is what lets you sleep at night.`}},
  ()=>{const a=rnd(200,500,50),x=rnd(150,500,50),b=a+x,sp=rnd(20,60,5),Y=rnd(12,25);return{
   t:`Both just hit their first $100K. ${Y} years later.`,src:'POV: You Reached Your First $100,000',v:'pldL21y49h4',
   a:{n:'You',av:'you',f:['Leaves the full $100K invested',`Adds ${m(a)} a month`,'Never touches it, even in a crash']},
