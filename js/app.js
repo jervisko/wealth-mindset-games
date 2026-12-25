@@ -80,6 +80,11 @@ const m=n=>'$'+n.toLocaleString('en-US');
 const W='https://www.youtube.com/watch?v=';
 const mid=n=>n.startsWith('You')?'y'+n.slice(1):n;
 const gens=[
+ ()=>{const S=rnd(55,75,5)*1000,a=rnd(600,1100,50),S2=S+rnd(30,60,5)*1000,d=rnd(6,12),c=a+rnd(500,1300,100),Y=rnd(22,30);return{
+  t:`Your family thinks you're struggling. ${Y} years later.`,src:'POV: Your Family Thinks You\'re Struggling',v:'l1rvYJ0glss',
+  a:{n:'You',av:'you',f:[`Earns ${k(S)} a year`,`Quietly invests ${m(a)} a month in a 401(k) and Roth IRA`,'Drives an old car and stays invested through every crash']},
+  b:{n:'Your cousin',av:'cousin',f:[`Earns ${k(S2)} a year`,`Spends it all on a luxury SUV and a big house for ${d} years`,`Then starts investing ${m(c)} a month`]},
+  sa:fvS(a,Y),sb:flat(0,d).concat(fvS(c,Y-d).slice(1)),l:w=>w==='a'?`Your cousin earned more and invested more per month, but started ${d} years late. Those early years you invested did the heavy lifting.`:`Your cousin's bigger deposits caught up this time. But it took ${m(c)} a month to make up for ${d} years of looking rich instead of getting rich.`}},
  ()=>{const a=rnd(200,500,50),x=rnd(150,500,50),b=a+x,sp=rnd(20,60,5),Y=rnd(12,25);return{
   t:`Both just hit their first $100K. ${Y} years later.`,src:'POV: You Reached Your First $100,000',v:'pldL21y49h4',
   a:{n:'You',av:'you',f:['Leaves the full $100K invested',`Adds ${m(a)} a month`,'Never touches it, even in a crash']},
