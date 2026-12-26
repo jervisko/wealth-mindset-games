@@ -80,6 +80,11 @@ const m=n=>'$'+n.toLocaleString('en-US');
 const W='https://www.youtube.com/watch?v=';
 const mid=n=>n.startsWith('You')?'y'+n.slice(1):n;
 const gens=[
+ ()=>{const s=rnd(500,800,50),T=rnd(12,18)*1000,E=rnd(1000,2500,250),G=rnd(2,4),X=rnd(1800,2600,100),dr=rnd(20,40,5),Y=rnd(7,10),J=rnd(4,Y-2),sim=f=>{let c=0,i=0,d=0;const out=[0];for(let y=1;y<=Y;y++){for(let mo=0;mo<12;mo++){i*=1+8/1200;c*=1+4/1200;d*=1+24/1200;if(y===J&&mo===0)i*=1-dr/100;if(y===J&&mo===11)i/=1-dr/100;if(y===J&&mo<G){let n=X;if(f){const u=Math.min(c,n);c-=u;n-=u}const u2=Math.min(i,n);i-=u2;n-=u2;d+=n;continue}let p=s;if(d>0){const u=Math.min(d,p,Math.max(75,d*.04));d-=u;p-=u}if(f&&c<T)c+=p;else i+=p}if(f){const u=Math.min(c,E);c-=u;d+=E-u}else d+=E;out.push(c+i-d)}return out};return{
+  t:`Same savings habit. Then life happens. ${Y} years later.`,src:'POV: You Built a 6 Month Emergency Fund',v:'TtH2d1OHyI4',
+  a:{n:'You',av:'you',f:[`Saves ${m(s)} a month, builds a ${k(T)} emergency fund at 4%, then invests`,`Pays about ${m(E)} a year of surprise bills from the fund`,`Rides out a ${G}-month job loss in year ${J} on cash`]},
+  b:{n:'Jordan',av:'jordan',f:[`Saves ${m(s)} a month too, but invests it all from day one`,`Puts about ${m(E)} a year of surprise bills on a 24% card`,`Sells stocks during a ${dr}% dip to cover a ${G}-month job loss`]},
+  sa:sim(1),sb:sim(0),l:w=>w==='a'?`Jordan got into the market sooner, but selling ${dr}% down and paying card interest cost more than that head start. Your fund meant you never had to sell low.`:`Jordan's head start in the market won this time. But it meant selling in a dip and leaning on a card. Your fund bought calm, and a smaller dip or shorter job gap is what tipped it.`}},
  ()=>{const a=rnd(200,500,50),x=rnd(150,500,50),b=a+x,sp=rnd(20,60,5),Y=rnd(12,25);return{
   t:`Both just hit their first $100K. ${Y} years later.`,src:'POV: You Reached Your First $100,000',v:'pldL21y49h4',
   a:{n:'You',av:'you',f:['Leaves the full $100K invested',`Adds ${m(a)} a month`,'Never touches it, even in a crash']},
